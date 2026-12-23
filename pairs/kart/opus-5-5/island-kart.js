@@ -1,0 +1,8 @@
+g.title("Palm Cove Grand Prix", { goal: "Finish first in the three-lap race around the island" })
+g.world({ terrain: "island", sky: "day", water: 0.2, waterColor: "turquoise", bloom: 0.4 })
+g.track({ shape: "island", size: 55 })
+g.race({ laps: 3, rivals: 5, boosts: 4, music: "racing", skill: [0.74, 0.9] })
+g.scatter({ palm: 5, bush: 2, rock: 1, flowers: 1 }, { count: 150 })
+g.spawn("hut", { at: [0, 0, 0] })
+g.spawn("boat", { at: [75, 0.2, 20], rot: 40 })
+g.spawn("boat", { at: [-70, 0.2, -35], rot: 200 })

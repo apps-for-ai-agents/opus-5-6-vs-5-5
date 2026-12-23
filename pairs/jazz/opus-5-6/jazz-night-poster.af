@@ -1,0 +1,34 @@
+affiche a3
+title "Jazz Night, Friday 14 March"
+theme palette=butter type=condensed heading-font="Anton" body-font="Archivo" bg=#EFAE1E ink=#17120F muted=#3A2A12 accent=#C8301C accent2=#7D8F2B dark=#17120F light=#FBF0D9
+
+page justify=between
+  svg at=bleed w=303mm h=426mm
+    <svg viewBox="0 0 303 426">
+      <g transform="translate(214 266) scale(0.885) translate(-205 -268)">
+      <circle cx="205" cy="268" r="118" fill="dark"/>
+      <g fill="none" stroke="light/20%" stroke-width="0.5">
+        <circle cx="205" cy="268" r="113"/><circle cx="205" cy="268" r="108"/><circle cx="205" cy="268" r="103"/><circle cx="205" cy="268" r="98"/>
+        <circle cx="205" cy="268" r="88"/><circle cx="205" cy="268" r="83"/><circle cx="205" cy="268" r="78"/><circle cx="205" cy="268" r="73"/><circle cx="205" cy="268" r="68"/>
+        <circle cx="205" cy="268" r="58"/><circle cx="205" cy="268" r="53"/>
+      </g>
+      <path d="M205 268 L109.5 208.5 A112.5 112.5 0 0 1 135 180 Z" fill="light/13%"/>
+      <path d="M205 268 L300.5 327.5 A112.5 112.5 0 0 1 275 356 Z" fill="light/13%"/>
+      <circle cx="205" cy="268" r="46" fill="light"/>
+      <g transform="rotate(-50 205 268)">
+        <line x1="163" y1="268" x2="318" y2="268" stroke="dark" stroke-width="5.4" stroke-linecap="round"/>
+        <line x1="163" y1="268" x2="318" y2="268" stroke="light" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="321" cy="268" r="7" fill="accent"/>
+        <ellipse cx="205" cy="268" rx="33" ry="26" fill="accent2"/>
+        <path d="M173 274 C180 300 230 300 237 274 C226 288 188 289 173 274 Z" fill="dark/25%"/>
+        <path d="M184 256 C191 247 206 245 216 248 C206 249 194 252 188 259 Z" fill="light/55%"/>
+        <ellipse cx="229" cy="268" rx="7" ry="10.5" fill="accent"/>
+      </g>
+      </g>
+    </svg>
+  stack gap=0 w=100%
+    text display "JAZZ" fit=fill w=101.5% leading=0.95
+    text headline "NIGHT" size=120pt leading=1
+  row justify=between align=end w=100%
+    text headline "Friday 14 March" size=54pt leading=1 case=upper wrap=none
+    text headline "Doors 21:00" size=54pt leading=1 case=upper wrap=none

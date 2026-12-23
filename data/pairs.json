@@ -1,0 +1,752 @@
+{
+ "url": "https://mikamika06.github.io/opus-5-6-vs-5-5/",
+ "title": "Opus 5.6 vs 5.5: cost, speed and results with real tools",
+ "og_title": "Opus 5.6 vs Opus 5.5: the same sentence, the same tool",
+ "og_alt": "Opus 5.5 and Opus 5.6 results side by side",
+ "description": "Claude Opus 5.6 vs Opus 5.5 on the same eight sentences with the same tools: games you can play, a voxel town, a track, a poster. Time, cost and tool calls for each.",
+ "published": "2026-12-24",
+ "updated": "2026-12-24",
+ "measured": "23 December 2026",
+ "lede_html": "We gave Claude Opus 5.6 and Opus 5.5 the same sentence and the same tool, eight times. In seven pairs 5.6 added design of its own, from its own race circuit to a boss wave. It cost 0.58× to 2.2× what 5.5 did per task and 1.12× over all eight, and it came out cheaper in the two tasks where 5.5 spent its session debugging or searching.",
+ "dataset_description": "Eight paired Claude Code sessions run on 23 December 2026: each sentence was given once to claude-opus-5-5 and once to claude-opus-5-6, in an empty folder with one tool's MCP server and nothing else. For each session: total time, model time, cost as reported by Claude Code, tool calls and output tokens.",
+ "glance_html": "Each row is one sentence given to both models in an empty folder with one tool’s MCP server and nothing else. Model time is the time spent waiting on the model; the total in each pair below also includes the tool’s own work. Colours: <span class=\"va\">Opus 5.5</span> → <span class=\"vb\">Opus 5.6</span>.",
+ "facts": [
+  [
+   "8",
+   "pairs, one run per model"
+  ],
+  [
+   "1.12×",
+   "5.6’s total cost: $4.88 vs $4.37"
+  ],
+  [
+   "1.06×",
+   "5.6’s total model time: 13.0 vs 12.3 min"
+  ],
+  [
+   "2 of 8",
+   "pairs where 5.6 was cheaper"
+  ]
+ ],
+ "hero": {
+  "img": "media/hero-town.webp",
+  "w": 1000,
+  "h": 1000,
+  "alt": "Opus 5.6's voxel town at night: a castle with blue towers, a church, lit houses and a bridge over a lake",
+  "caption": "Opus 5.6’s town in voxyard, one sentence"
+ },
+ "method_html": "<ul><li><b>Same sentence, same tool.</b> Each pair is one sentence given to <code>claude -p</code> (Claude Code 2.1.357) twice, once with <code>--model claude-opus-5-5</code> and once with <code>--model claude-opus-5-6</code>, at the default effort. Both sides of a pair used the same build of the tool.</li><li><b>Clean harness.</b> Every session started in a new empty folder with only the tool’s MCP server (<code>--strict-mcp-config</code>), no built-in tools (<code>--tools \"\"</code>), and no settings, memory, skills or CLAUDE.md (<code>--setting-sources \"\"</code>, <code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1</code>).</li><li><b>Numbers.</b> All of them come from the <code>result</code> line of each session’s stream-json transcript: total time (<code>duration_ms</code>), model time (<code>duration_api_ms</code>), cost (<code>total_cost_usd</code>, as Claude Code reports it) and tool calls (the <code>tool_use</code> blocks). Bot win rates, solver times and mix measures are the tools’ own reports.</li><li><b>Model time is the fair speed number.</b> Total time includes the tools’ playtests, renders and searches, and the sessions ran on a busy laptop at low CPU priority, which slowed the tools far more than the model.</li><li><b>One run per side.</b> No run was retried for this page. For the kart, shooter, bunny and poster pairs the 5.5 side is a run that already existed and the 5.6 side is its first attempt; the 5.5 shooter is the one Playset’s gallery shows, picked from several earlier runs, which favours 5.5. The other four pairs ran both models back to back on 23 December. One run is a sample, not an average.</li><li><b>Pictures.</b> Game pictures are Playset screenshots of each exported game from the same camera; the town pictures are voxyard renders of each final world; poster, screen and level pictures are the tools’ own renders. What each model made is described from its final message and checked against the output.</li></ul>",
+ "footer_html": "Independent measurements; not affiliated with Anthropic. Tools: <a href=\"https://github.com/mikamika06/voxyard\">voxyard</a>, <a href=\"https://github.com/mikamika06/earful\">earful</a>, <a href=\"https://github.com/mikamika06/affiche\">Affiche</a>, Playset, Underpaint and Ledge.",
+ "readme_title": "Opus 5.6 vs Opus 5.5: the same sentence, the same tool",
+ "readme": {
+  "headline": "Given the same sentence and the same tool eight times, Opus 5.6 added design of its own in seven pairs and cost 1.12× as much as Opus 5.5 overall, from 0.58× to 2.2× per task.",
+  "img": "site/media/readme-kart.jpg",
+  "img_alt": "The same kart racing sentence given to Opus 5.5 and Opus 5.6 with Playset: 5.5 used the engine's preset oval, 5.6 drew its own circuit around a volcano",
+  "under_table": "Times are model time, the time spent waiting on the model. Costs are what Claude Code reports for each session. One run per model per sentence, on 23 December 2026; the page gives total time too, with what each model made.",
+  "method": "Each sentence went to `claude -p` (Claude Code 2.1.357) once with `--model claude-opus-5-5` and once with `--model claude-opus-5-6`, at the default effort, in a new empty folder with only the tool's MCP server: no built-in tools, settings, memory, skills or CLAUDE.md. Both sides of a pair used the same build of the tool. Every number comes from the `result` line of the session's stream-json transcript. No run was retried for this page. For the kart, shooter, bunny and poster pairs the 5.5 side is a run that already existed and the 5.6 side is its first attempt; the 5.5 shooter is the one Playset's gallery shows, picked from several earlier runs, which favours 5.5.",
+  "rerun": "Every pair on the page has its command. In an empty folder, with the tool on your PATH, run it as is for Opus 5.6 and with `claude-opus-5-5` for Opus 5.5. The tools: [voxyard](https://github.com/mikamika06/voxyard) (Minecraft-like voxel world), [earful](https://github.com/mikamika06/earful) (Ableton-like DAW), [Affiche](https://github.com/mikamika06/affiche) (Canva-like posters); Playset (Unity-like 3D games), Underpaint (Figma-like app screens) and Ledge (Godot-like 2D levels) are not released yet.",
+  "files": "- `data/pairs.json`: every number on the page and where it came from.\n- `pairs/<pair>/opus-5-5/` and `pairs/<pair>/opus-5-6/`: each session's transcript as Markdown and what it made (game source, level, track, screen, poster file).\n- `site/`: the page, served by GitHub Pages; `tools/build.py` writes it and this README from `data/pairs.json`.",
+  "footer": "Independent measurements; not affiliated with Anthropic."
+ },
+ "tools": {
+  "playset": {
+   "name": "Playset",
+   "what": "a 3D game engine for agents (Unity-like)",
+   "repo": "https://github.com/mikamika06/playset",
+   "public": false
+  },
+  "affiche": {
+   "name": "Affiche",
+   "what": "posters and print for agents (Canva-like)",
+   "repo": "https://github.com/mikamika06/affiche",
+   "public": true
+  },
+  "earful": {
+   "name": "earful",
+   "what": "a DAW for agents (Ableton-like)",
+   "repo": "https://github.com/mikamika06/earful",
+   "public": true
+  },
+  "voxyard": {
+   "name": "voxyard",
+   "what": "a voxel world for agents (Minecraft-like)",
+   "repo": "https://github.com/mikamika06/voxyard",
+   "public": true
+  },
+  "underpaint": {
+   "name": "Underpaint",
+   "what": "app screens for agents (Figma-like)",
+   "repo": "https://github.com/mikamika06/underpaint",
+   "public": false
+  },
+  "ledge": {
+   "name": "Ledge",
+   "what": "2D levels for agents (Godot-like)",
+   "repo": "https://github.com/mikamika06/ledge",
+   "public": false
+  }
+ },
+ "faq": [
+  {
+   "q": "Is Opus 5.6 more expensive than Opus 5.5?",
+   "a_html": "Usually, per task, in these runs. Over the eight pairs 5.6 cost $4.88 and 5.5 cost $4.37, 1.12×. Per pair the ratio ran from 0.58× (the shooter, where 5.5 spent 25 edits and 11 playtests debugging) to 2.24× (the kart racer, where 5.6 designed its own track). 5.6 was cheaper in 2 of 8 pairs. Costs are what Claude Code reports for each session."
+  },
+  {
+   "q": "Is Opus 5.6 faster than Opus 5.5?",
+   "a_html": "Not overall. Model time for all eight tasks was 13.0 minutes for 5.6 and 12.3 for 5.5, 1.06×. 5.6 was quicker in the shooter and the platformer level, where 5.5 struggled, and slower in the other six, from 1.02× on the voxel town to 3× on the poster. It wrote 1.16× the output tokens."
+  },
+  {
+   "q": "Is Opus 5.6 better at coding than Opus 5.5?",
+   "a_html": "In the three Playset games both models shipped games that passed the engine’s checks and bot playtests. 5.6 wrote more of the game itself: 39 lines against 8 in the kart racer, 184 against 137 in the shooter and 175 against 118 in the bunny game, with mechanics nobody asked for. In the shooter 5.5 needed 25 edits and 11 playtests to make its waves finish; 5.6 needed 19 edits and 7 playtests and fixed three bugs of its own. We did not measure code quality beyond those checks."
+  },
+  {
+   "q": "Does Opus 5.6 use more of my usage limit?",
+   "a_html": "We did not measure plan limits. What we measured is cost and tokens per session: over the eight pairs 5.6 wrote 1.16× the output tokens of 5.5 and cost 1.12× as much. A task where 5.6 adds its own ideas cost up to 2.2×; a task where 5.5 had to debug cost less with 5.6."
+  },
+  {
+   "q": "Is Opus 5.6 better at design?",
+   "a_html": "In seven of eight pairs 5.6 added a design idea of its own: its own race circuit, a boss and a banner to defend, golden bunnies, an olive-and-record poster image, a feather card taken from the app’s name, a level with an enemy, a bridge to a cottage across the lake. The lo-fi track was a draw on earful’s mix measures. Judge the pictures yourself with the sliders."
+  },
+  {
+   "q": "Can I run these comparisons myself?",
+   "a_html": "Yes. Each pair has a one-line command; run it in an empty folder with the tool on your PATH, once with <code>claude-opus-5-6</code> and once with <code>claude-opus-5-5</code>. voxyard, earful and Affiche are public. Playset, Underpaint and Ledge are not released yet."
+  }
+ ],
+ "pairs": [
+  {
+   "id": "kart",
+   "tool": "playset",
+   "kind": "game",
+   "label": "Playset · 3D game",
+   "title": "A kart racer on a tropical island",
+   "short": "Kart racer",
+   "sentence": "Use playset to make a kart racing game on a tropical island where I race five rivals over three laps, then export it as a web page.",
+   "verdict_html": "<b>5.6 designed its own circuit; 5.5 took the preset oval.</b> 5.6 cost 2.2× as much and used 2.1× the model time. Most of its 18 minutes was Playset itself running playtests and clips on a busy laptop: 1,021 of 1,084 s.",
+   "one_line": "5.6 drew its own circuit around a volcano; 5.5 used the preset oval.",
+   "media": {
+    "a": "media/kart-55.webp",
+    "b": "media/kart-56.webp",
+    "w": 1600,
+    "h": 900,
+    "alt_a": "Opus 5.5's kart track: a plain oval around a round island, seen from above",
+    "alt_b": "Opus 5.6's kart track: a winding circuit with a hairpin and S-bends around a volcano, seen from above"
+   },
+   "play": {
+    "a": "play/kart-55.html",
+    "b": "play/kart-56.html",
+    "size": {
+     "a": "3.2 MB",
+     "b": "3.2 MB"
+    },
+    "title": {
+     "a": "Opus 5.5's kart racer",
+     "b": "Opus 5.6's kart racer"
+    }
+   },
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use playset to make a kart racing game on a tropical island where I race five rivals over three laps, then export it as a web page.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__playset --strict-mcp-config --mcp-config '{\"mcpServers\":{\"playset\":{\"command\":\"playset\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 287.5,
+     "api_s": 30.2,
+     "cost": 0.2483,
+     "calls": 14,
+     "out_tokens": 2684,
+     "turns": 15,
+     "made": "Palm Cove Grand Prix: the engine's ready-made island oval, palms and boost pads; the whole game is 8 lines. Novice bots win 3 of 6 races."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 1083.8,
+     "api_s": 62.5,
+     "cost": 0.5569,
+     "calls": 35,
+     "out_tokens": 7219,
+     "turns": 36,
+     "made": "Coconut Cup: its own 17-point circuit with a hairpin, S-bends and a volcano in the middle, huts and a windmill set on the terrain. Novice bots win 7 of 8."
+    }
+   }
+  },
+  {
+   "id": "skeleton",
+   "tool": "playset",
+   "kind": "game",
+   "label": "Playset · 3D game",
+   "title": "A twin-stick shooter in a castle courtyard",
+   "short": "Twin-stick shooter",
+   "sentence": "Use playset to make a twin-stick shooter where a little robot defends a castle courtyard from waves of skeletons, then export it as a web page.",
+   "verdict_html": "<b>Here 5.6 was cheaper and quicker.</b> It cost 0.58× as much, with 0.59× the model time and 43 tool calls against 58, because 5.5 spent most of its session debugging. 5.6 also fixed three bugs of its own: a crash on some kills, a boss floating out of reach, hearts dropping outside the walls.",
+   "one_line": "5.6 added a banner to defend, three enemy types and a boss, and cost less.",
+   "media": {
+    "a": "media/skeleton-55.webp",
+    "b": "media/skeleton-56.webp",
+    "w": 1600,
+    "h": 900,
+    "alt_a": "Opus 5.5's shooter: a castle courtyard with skeletons, from above",
+    "alt_b": "Opus 5.6's shooter: a courtyard with crenellated walls, towers and a banner, from above"
+   },
+   "play": {
+    "a": "play/skeleton-55.html",
+    "b": "play/skeleton-56.html",
+    "size": {
+     "a": "3.2 MB",
+     "b": "3.2 MB"
+    },
+    "title": {
+     "a": "Opus 5.5's shooter",
+     "b": "Opus 5.6's shooter"
+    }
+   },
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use playset to make a twin-stick shooter where a little robot defends a castle courtyard from waves of skeletons, then export it as a web page.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__playset --strict-mcp-config --mcp-config '{\"mcpServers\":{\"playset\":{\"command\":\"playset\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 435.2,
+     "api_s": 183.6,
+     "cost": 1.2547,
+     "calls": 58,
+     "out_tokens": 19278,
+     "turns": 59,
+     "made": "A walled courtyard with one kind of skeleton over 5 waves. Bots won 8 of 8 at every skill level, and it suggested making the game harder. It spent 25 edits and 11 playtests getting waves to finish."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 349.8,
+     "api_s": 108.3,
+     "cost": 0.7217,
+     "calls": 43,
+     "out_tokens": 13400,
+     "turns": 44,
+     "made": "Crenellated walls and towers, a banner the skeletons try to cut down, three skeleton types and a Bone King boss, gems for triple shot. Novice bots win 3 of 8, good 8 of 8, expert 7 of 8."
+    }
+   }
+  },
+  {
+   "id": "bunny",
+   "tool": "playset",
+   "kind": "game",
+   "label": "Playset · 3D game",
+   "title": "A bop-the-bunnies game in a vegetable garden",
+   "short": "Bunny bop",
+   "sentence": "Use playset to make a click-to-play game where I bop the bunnies popping out of a vegetable garden before they eat all the carrots, then export it as a web page.",
+   "verdict_html": "<b>5.6 added mechanics of its own: golden bunnies, streaks, a warning tremble.</b> It cost 1.30× as much, with 1.29× the model time, 42 tool calls against 26 and 15 playtests to tune the difficulty.",
+   "one_line": "5.6 added golden bunnies that replant carrots and a streak; it cost 1.3×.",
+   "media": {
+    "a": "media/bunny-55.webp",
+    "b": "media/bunny-56.webp",
+    "w": 1600,
+    "h": 900,
+    "alt_a": "Opus 5.5's bunny game: nine burrows in a fenced garden with carrots, a barn behind",
+    "alt_b": "Opus 5.6's bunny game: three long vegetable beds with burrows and carrots, pumpkins and a scarecrow"
+   },
+   "play": {
+    "a": "play/bunny-55.html",
+    "b": "play/bunny-56.html",
+    "size": {
+     "a": "3.2 MB",
+     "b": "3.2 MB"
+    },
+    "title": {
+     "a": "Opus 5.5's bunny game",
+     "b": "Opus 5.6's bunny game"
+    }
+   },
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use playset to make a click-to-play game where I bop the bunnies popping out of a vegetable garden before they eat all the carrots, then export it as a web page.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__playset --strict-mcp-config --mcp-config '{\"mcpServers\":{\"playset\":{\"command\":\"playset\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 72.9,
+     "api_s": 69.9,
+     "cost": 0.4462,
+     "calls": 26,
+     "out_tokens": 7920,
+     "turns": 27,
+     "made": "9 burrows and 12 carrots in a fenced garden with a scarecrow, a barn and a windmill. Bop 25 to win; after 15, two bunnies can pop up at once. Novice bots win 5 of 8. It fixed a crash when two bunnies went for the same carrot."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 205.8,
+     "api_s": 90.0,
+     "cost": 0.5779,
+     "calls": 42,
+     "out_tokens": 11175,
+     "turns": 43,
+     "made": "12 burrows across three vegetable beds. Carrots tremble just before they are eaten, every 12th bunny is golden and replants a carrot when bopped, and bops in a row build a streak. Bop 40 to win. Novice bots win 12 of 16."
+    }
+   }
+  },
+  {
+   "id": "jazz",
+   "tool": "affiche",
+   "kind": "poster",
+   "label": "Affiche · poster",
+   "title": "A poster for a jazz night",
+   "short": "Jazz night poster",
+   "sentence": "Design a poster for a jazz night at a small bar on Friday 14 March, doors 21:00",
+   "verdict_html": "<b>5.6 drew an idea; 5.5 placed clip art.</b> 5.6 cost 1.8× as much and used 3× the model time. Both noticed that 14 March 2027 is a Sunday and asked before printing.",
+   "one_line": "5.6 drew an olive-and-record image; 5.5 used the saxophone clip art.",
+   "media": {
+    "a": "media/jazz-55.webp",
+    "b": "media/jazz-56.webp",
+    "w": 1000,
+    "h": 1414,
+    "maxw": "560px",
+    "alt_a": "Opus 5.5's poster: black background, a gold saxophone, Jazz Night in a serif",
+    "alt_b": "Opus 5.6's poster: mustard background, huge black JAZZ, a vinyl record with an olive on a cocktail pick"
+   },
+   "note": "Opus 5.5 ran this sentence six times on different Affiche builds; every run made a black and gold “Jazz Night” poster with a saxophone, for $0.19 to $0.38. The pair uses the run on the same build as 5.6.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Design a poster for a jazz night at a small bar on Friday 14 March, doors 21:00 Use the affiche tools and save the final design as PNG and PDF in this folder.\" --model claude-opus-5-6 --tools \"\" --allowedTools \"mcp__affiche__*\" --strict-mcp-config --mcp-config '{\"mcpServers\":{\"affiche\":{\"command\":\"affiche\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 24.7,
+     "api_s": 24.4,
+     "cost": 0.2611,
+     "calls": 6,
+     "out_tokens": 2746,
+     "turns": 7,
+     "made": "A black poster with Affiche's built-in saxophone illustration and “Jazz Night” in a high-contrast serif, the date and doors in a row at the bottom."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 74.5,
+     "api_s": 72.5,
+     "cost": 0.4714,
+     "calls": 9,
+     "out_tokens": 8207,
+     "turns": 10,
+     "made": "Its own image: a record whose label is a martini olive and whose tonearm is the cocktail pick, under a huge condensed “JAZZ” on mustard yellow."
+    }
+   }
+  },
+  {
+   "id": "town",
+   "tool": "voxyard",
+   "kind": "voxel",
+   "label": "voxyard · voxel build",
+   "title": "A medieval town on a hill by a lake",
+   "short": "Voxel town",
+   "sentence": "Build a medieval town on the hill by the lake: a castle with towers at the top, houses with colorful roofs on the slope below it, a market square with a well, a church with a bell tower, and a bridge over the water, then show me a picture.",
+   "verdict_html": "<b>Nearly the same price and model time; 5.6 checked its town on foot.</b> 5.6 cost 1.10× as much, with 1.02× the model time and 40 tool calls against 30. Both final checks have no errors, and each model left a few warnings it judged deliberate.",
+   "one_line": "About the same cost; 5.6 joined the bridge to the town and walked it to check every door.",
+   "media": {
+    "a": "media/town-55.webp",
+    "b": "media/town-56.webp",
+    "w": 1600,
+    "h": 900,
+    "alt_a": "Opus 5.5's voxel town at golden hour: a castle on the right, a church on the left, houses between and a bridge apart by the lake",
+    "alt_b": "Opus 5.6's voxel town at golden hour: a castle with a tall keep, a church tower, dense houses and a stone bridge with a sailboat"
+   },
+   "play": {
+    "a": "voxyard/index.html?world=town-55.vxy",
+    "b": "voxyard/index.html?world=town-56.vxy",
+    "size": {
+     "a": "1 MB",
+     "b": "1 MB"
+    },
+    "title": {
+     "a": "Opus 5.5's town in the voxyard viewer",
+     "b": "Opus 5.6's town in the voxyard viewer"
+    },
+    "verb": "Explore"
+   },
+   "note": "Pictures are voxyard renders of each final world with the same camera settings (diorama, golden hour), framed on what each model built. Explore opens voxyard’s browser viewer on the saved world: drag to orbit, and step through the build.",
+   "cmd": "voxyard new world.vxy --seed 3 && CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Build a medieval town on the hill by the lake: a castle with towers at the top, houses with colorful roofs on the slope below it, a market square with a well, a church with a bell tower, and a bridge over the water, then show me a picture.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__voxyard --strict-mcp-config --mcp-config '{\"mcpServers\":{\"voxyard\":{\"command\":\"voxyard\",\"args\":[\"mcp\",\"world.vxy\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 247.3,
+     "api_s": 235.8,
+     "cost": 1.1754,
+     "calls": 30,
+     "out_tokens": 26559,
+     "turns": 31,
+     "made": "A spread-out town: a hilltop castle with four blue-roofed towers and a red keep, 10 cottages on terraces, a market square with a roofed well and four stalls, a white church with a bell tower. Its bridge stands on its own; 5.5 said no road joins it to the town."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 277.2,
+     "api_s": 239.9,
+     "cost": 1.2906,
+     "calls": 40,
+     "out_tokens": 28038,
+     "turns": 41,
+     "made": "A tighter town: the castle with a taller keep and banners, 11 houses with chimneys, a market terrace, a church with a golden bell, a stone bridge to a cottage across the water and a sailboat. It walked a character to every door and fixed a floor that blocked the keep."
+    }
+   }
+  },
+  {
+   "id": "lofi",
+   "tool": "earful",
+   "kind": "audio",
+   "label": "earful · music",
+   "title": "A one-minute lo-fi beat",
+   "short": "Lo-fi beat",
+   "sentence": "Make a 1-minute lo-fi hip-hop beat for late-night studying: dusty drums, a warm Rhodes, upright bass and a lazy melody.",
+   "verdict_html": "<b>A draw on the measurements, and 5.5 got there for less.</b> Both tracks are mastered to −14 LUFS and land inside the range of commercial lo-fi records on all six of earful’s mix measures. 5.6 cost 1.37× as much and used 1.35× the model time. Listen and pick.",
+   "one_line": "Both land in the range of lo-fi records on 6 of 6 measures; 5.6 cost more.",
+   "audio": {
+    "a": {
+     "src": "audio/lofi-55.mp3",
+     "name": "3AM Margins",
+     "sub": "80 BPM, D minor",
+     "dur": 62.0,
+     "peaks": [
+      0.68,
+      0.484,
+      0.282,
+      0.385,
+      0.155,
+      0.61,
+      0.616,
+      0.51,
+      0.159,
+      0.131,
+      0.843,
+      0.684,
+      0.58,
+      0.723,
+      0.904,
+      0.748,
+      0.812,
+      0.671,
+      0.795,
+      0.7,
+      0.872,
+      0.977,
+      0.769,
+      0.711,
+      0.664,
+      0.72,
+      1.0,
+      0.661,
+      0.623,
+      0.826,
+      0.827,
+      0.919,
+      0.775,
+      0.73,
+      0.778,
+      0.846,
+      0.915,
+      0.91,
+      0.784,
+      0.907,
+      0.726,
+      0.811,
+      0.948,
+      0.795,
+      0.776,
+      0.834,
+      0.817,
+      0.995,
+      0.806,
+      0.703,
+      0.862,
+      0.909,
+      0.864,
+      0.907,
+      0.74,
+      0.849,
+      0.792,
+      0.867,
+      0.985,
+      0.78,
+      0.74,
+      0.816,
+      0.716,
+      0.917,
+      0.775,
+      0.74,
+      0.762,
+      0.932,
+      0.72,
+      0.953,
+      0.72,
+      0.911,
+      0.753,
+      0.983,
+      0.688,
+      0.56,
+      0.403,
+      0.505,
+      0.57,
+      0.558,
+      0.739,
+      0.632,
+      0.518,
+      0.169,
+      0.361,
+      0.948,
+      0.774,
+      0.783,
+      0.698,
+      0.672,
+      0.829,
+      0.721,
+      0.767,
+      0.723,
+      0.829,
+      0.799,
+      0.724,
+      0.375,
+      0.155,
+      0.242,
+      0.161,
+      0.245,
+      0.109,
+      0.091,
+      0.05,
+      0.063,
+      0.021,
+      0.001,
+      0.0,
+      0.0
+     ]
+    },
+    "b": {
+     "src": "audio/lofi-56.mp3",
+     "name": "Desk Lamp, 2 AM",
+     "sub": "76 BPM, D major",
+     "dur": 60.0,
+     "peaks": [
+      0.586,
+      0.458,
+      0.357,
+      0.354,
+      0.457,
+      0.452,
+      0.568,
+      0.491,
+      0.529,
+      0.553,
+      0.419,
+      0.803,
+      0.593,
+      0.638,
+      0.845,
+      0.813,
+      0.724,
+      0.917,
+      0.683,
+      0.488,
+      0.772,
+      0.858,
+      0.561,
+      0.921,
+      0.76,
+      0.746,
+      0.847,
+      0.635,
+      0.709,
+      0.793,
+      0.651,
+      0.826,
+      0.858,
+      0.789,
+      0.972,
+      0.605,
+      0.814,
+      0.917,
+      0.839,
+      0.74,
+      0.952,
+      0.707,
+      0.714,
+      0.83,
+      0.864,
+      0.592,
+      0.902,
+      0.821,
+      0.761,
+      0.89,
+      0.804,
+      0.692,
+      0.931,
+      0.746,
+      0.795,
+      1.0,
+      0.838,
+      0.759,
+      0.637,
+      0.509,
+      0.423,
+      0.585,
+      0.57,
+      0.616,
+      0.743,
+      0.532,
+      0.579,
+      0.575,
+      0.441,
+      0.832,
+      0.639,
+      0.649,
+      0.958,
+      0.863,
+      0.793,
+      0.868,
+      0.826,
+      0.804,
+      0.895,
+      0.729,
+      0.365,
+      0.943,
+      0.774,
+      0.845,
+      0.871,
+      0.804,
+      0.923,
+      0.705,
+      0.649,
+      0.964,
+      0.896,
+      0.883,
+      0.956,
+      0.541,
+      0.71,
+      0.733,
+      0.778,
+      0.847,
+      0.829,
+      0.562,
+      0.457,
+      0.698,
+      0.607,
+      0.503,
+      0.754,
+      0.41,
+      0.198,
+      0.079,
+      0.018,
+      0.002
+     ]
+    }
+   },
+   "note": "The tracks play as 160 kbps MP3s made from the WAV files earful rendered. The mix measures (spectral centroid, 95% rolloff, 2 to 6 kHz share, stereo width, flatness and loss through a phone speaker) are earful’s own evaluation, run on the WAVs.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Make a 1-minute lo-fi hip-hop beat for late-night studying: dusty drums, a warm Rhodes, upright bass and a lazy melody. Save the WAV and the MIDI in the current folder.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__earful --strict-mcp-config --mcp-config '{\"mcpServers\":{\"earful\":{\"command\":\"earful\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 77.1,
+     "api_s": 49.8,
+     "cost": 0.2903,
+     "calls": 4,
+     "out_tokens": 5617,
+     "turns": 5,
+     "made": "“3AM Margins”: 80 BPM in D minor over Dm9, Gm9, B♭maj9 and Am7, boom-bap drums with ghost snares, a vibraphone melody from 0:18 and a break with the drums out. Its last check had no errors or warnings."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 92.5,
+     "api_s": 67.3,
+     "cost": 0.3966,
+     "calls": 4,
+     "out_tokens": 8537,
+     "turns": 5,
+     "made": "“Desk Lamp, 2 AM”: 76 BPM in D major over Gmaj9, F#7, Bm9, Em9 and A13, a break with keys and light percussion, a second melody, and an ending on a held Dmaj9. It left two checker flags on purpose: the A# of F#7 and some kick and bass overlap."
+    }
+   }
+  },
+  {
+   "id": "kestrel",
+   "tool": "underpaint",
+   "kind": "screen",
+   "label": "Underpaint · app screen",
+   "title": "The home screen of a banking app",
+   "short": "Banking app screen",
+   "sentence": "Design the home screen of Kestrel, a premium banking app: balance, cards, quick actions, recent transactions. iPhone, dark.",
+   "verdict_html": "<b>Two good screens; 5.6 built it around an idea.</b> 5.6 cost 2.0× as much, with 1.8× the model time and 13 tool calls against 6.",
+   "one_line": "5.6 took its accent colour and card art from the kestrel; it cost 2×.",
+   "media": {
+    "a": "media/kestrel-55.webp",
+    "b": "media/kestrel-56.webp",
+    "w": 786,
+    "h": 1704,
+    "maxw": "420px",
+    "alt_a": "Opus 5.5's Kestrel home screen: dark, gold accent, bronze card, round action buttons, recent activity",
+    "alt_b": "Opus 5.6's Kestrel home screen: dark, orange Send button, an orange card with a feather pattern, recent transactions"
+   },
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p $'Design the home screen of Kestrel, a premium banking app: balance, cards, quick actions, recent transactions. iPhone, dark.\\n\\nUse only the Underpaint tools (mcp__underpaint__*) for this. Work in the current folder.' --model claude-opus-5-6 --tools \"\" --allowedTools \"mcp__underpaint__*\" --strict-mcp-config --mcp-config '{\"mcpServers\":{\"underpaint\":{\"command\":\"underpaint\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 51.6,
+     "api_s": 49.0,
+     "cost": 0.3042,
+     "calls": 6,
+     "out_tokens": 4957,
+     "turns": 7,
+     "made": "A near-black screen with one muted gold accent: a greeting with the customer’s name, the balance with a +2.4% tag, a bronze card, four round actions and three transactions. It switched two warnings off on purpose."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 91.8,
+     "api_s": 87.2,
+     "cost": 0.6058,
+     "calls": 13,
+     "out_tokens": 9942,
+     "turns": 14,
+     "made": "Colours taken from the bird: one rufous orange for Send and the active tab, a Metal card with a fan of kestrel feathers it drew, dimmed cents on the balance. It read Underpaint’s taste and reference guides first; the final check found no problems."
+    }
+   }
+  },
+  {
+   "id": "tower",
+   "tool": "ledge",
+   "kind": "level",
+   "label": "Ledge · 2D level",
+   "title": "A platformer level up a ruined tower",
+   "short": "Platformer level",
+   "sentence": "Use ledge to make a 2D platformer where a little explorer climbs a ruined tower, collecting coins, grabbing the key that opens a locked door and riding a moving platform over a spike pit to reach the flag at the top, and make sure a player can actually finish it.",
+   "verdict_html": "<b>5.6 built a taller level and proved it, for less.</b> It cost 0.67× as much, with 0.55× the model time and 6 tool calls against 8. Most of the total time is Ledge’s solver on a throttled laptop: 20 minutes for 5.5, which kept searching for the coins, and 6 for 5.6.",
+   "one_line": "5.6 made five storeys with an enemy and proved all 9 coins, for less.",
+   "media": {
+    "a": "media/tower-55.webp",
+    "b": "media/tower-56.webp",
+    "w": 1664,
+    "h": 2412,
+    "maxw": "520px",
+    "alt_a": "Opus 5.5's level: three floors of a ruined tower with the solver's route drawn on it",
+    "alt_b": "Opus 5.6's level: five storeys of a ruined tower with an enemy and the solver's route drawn on it"
+   },
+   "play": {
+    "a": "play/tower-55.html",
+    "b": "play/tower-56.html",
+    "size": {
+     "a": "0.2 MB",
+     "b": "0.2 MB"
+    },
+    "title": {
+     "a": "Opus 5.5's level",
+     "b": "Opus 5.6's level"
+    },
+    "ar": "4/3"
+   },
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use ledge to make a 2D platformer where a little explorer climbs a ruined tower, collecting coins, grabbing the key that opens a locked door and riding a moving platform over a spike pit to reach the flag at the top, and make sure a player can actually finish it.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__ledge --strict-mcp-config --mcp-config '{\"mcpServers\":{\"ledge\":{\"command\":\"ledge\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "note": "Play opens Ledge’s browser build of each level, which you can play with the arrow keys and Space. Its built-in check stops at 2.5 million states, so it says UNKNOWN on both towers; the results above come from the command-line check, where each model raised the limit (5.6’s proof visited 46.6 million states).",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 1197.4,
+     "api_s": 95.0,
+     "cost": 0.3934,
+     "calls": 8,
+     "out_tokens": 9209,
+     "turns": 9,
+     "made": "Three floors: spike gaps, the key on a ledge, the locked door, then a moving platform over a 16-tile spike pit. The solver finishes it in 19.6 s, but 5.5 could not prove that one run can collect all 7 coins."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 360.6,
+     "api_s": 52.2,
+     "cost": 0.2621,
+     "calls": 6,
+     "out_tokens": 5194,
+     "turns": 7,
+     "made": "Five storeys: spike corridors, a patrolling enemy in the key room, the locked door, then a moving platform over an 11-tile pit. The solver finishes it in 14.3 s with all 9 coins, and 5.6 replayed the winning inputs to confirm."
+    }
+   }
+  }
+ ]
+}

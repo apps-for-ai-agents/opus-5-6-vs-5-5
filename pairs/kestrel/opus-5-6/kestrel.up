@@ -1,0 +1,88 @@
+use "underpaint:kit"
+
+tokens
+  night #0B0D11
+  slate #161A21
+  slate.hi #20252E
+  bone #F4F1EB
+  ash #9CA3AF
+  rufous #E58D5C
+  onRufous #1E0E05
+  gain #8CCBA4
+  hairline #FFFFFF12
+
+component Action label=Send icon=ph:arrow-up-right bg=$slate fg=$bone
+  col root grow=1 h=72 radius=20 gap=8 fill={bg} align=center justify=center role=button
+    icon glyph "{icon}" size=20 color={fg}
+    text name "{label}" font=Geist size=13 lh=16 weight=500 color={fg}
+
+component BankCard name=Metal digits=4417 from=#A85732 to=#7A371E feather=#2A0F06 bar=#E9A67F
+  stack root w=264 h=168 radius=20 clip=true fill=linear(135,{from},{to}) overlap=ok role=button
+    path f5 d="M284 -30 C253.4 44.6 241.9 176.1 264.9 189.1 C289.7 180.3 301.2 48.8 284 -30 Z" vw=264 vh=168 w=264 h=168 pos=abs x=0 y=0 fill={feather} opacity=0.62
+    path f4 d="M284 -30 C238.3 33.2 199 154.1 218.5 171.6 C244.6 168.9 283.9 48 284 -30 Z" vw=264 vh=168 w=264 h=168 pos=abs x=0 y=0 fill={feather} opacity=0.5
+    path f3 d="M284 -30 C226.6 18.8 163.6 123.7 178.9 144.8 C204.8 148.5 267.8 43.6 284 -30 Z" vw=264 vh=168 w=264 h=168 pos=abs x=0 y=0 fill={feather} opacity=0.4
+    path f2 d="M284 -30 C221 0.6 142.6 81.7 153.3 105.2 C177.2 115.1 255.6 34 284 -30 Z" vw=264 vh=168 w=264 h=168 pos=abs x=0 y=0 fill={feather} opacity=0.3
+    path f1 d="M284 -30 C221 -17.7 135.4 37.9 141.4 62.7 C161.6 78.1 247.2 22.5 284 -30 Z" vw=264 vh=168 w=264 h=168 pos=abs x=0 y=0 fill={feather} opacity=0.2
+    path barring d="M212.7 16.3 L158.5 51.5 M218.7 37.6 L171 87 M231.5 57.4 L191.5 123.8 M251.2 70.8 L226.4 147.4 M274.4 79.6 L267.2 162.8" vw=264 vh=168 w=264 h=168 pos=abs x=0 y=0 fill=transparent stroke=24,{feather},center dash=6,8 cap=butt opacity=0.42
+    path quills d="M284 -30 L141.4 62.7 M284 -30 L153.3 105.2 M284 -30 L178.9 144.8 M284 -30 L218.5 171.6 M284 -30 L264.9 189.1" vw=264 vh=168 w=264 h=168 pos=abs x=0 y=0 fill=transparent stroke=1,{bar},center opacity=0.4
+    col face w=fill h=fill pad=20 justify=between
+      text brand "Kestrel" font=Geist size=16 lh=20 weight=600 tracking=-0.2 color=$bone
+      col info gap=4
+        text kind "{name}" font=Geist size=16 lh=20 weight=500 color=$bone
+        text num "•••• {digits}" font=Geist size=13 lh=16 tabular=true color=$bone
+
+component Txn title=Title meta="" amount="" icon=ph:receipt photo=none tint=$bone
+  row root w=fill h=60 gap=12 align=center role=button
+    row tile w=40 h=40 radius=full fill=$slate.hi align=center justify=center visible={photo==none}
+      icon glyph "{icon}" size=20 color=$bone
+    image face "{photo}" w=40 h=40 radius=full fit=cover alt="" visible={photo!=none}
+    col body grow=1 gap=4
+      text name "{title}" font=Geist size=16 lh=20 weight=500 color=$bone
+      text sub "{meta}" font=Geist size=13 lh=16 color=$ash
+    text sum "{amount}" font=Geist size=16 lh=20 weight=500 tabular=true color={tint}
+
+component Tab label=Home icon=ph:house tone=$ash
+  col root grow=1 h=48 gap=4 align=center justify=center role=tab
+    icon glyph "{icon}" size=24 color={tone}
+    text name "{label}" font=Geist size=11 lh=12 weight=500 color={tone}
+
+screen Home w=393 h=852 fill=$night mode=dark
+  col page w=fill h=fill
+    StatusBar tone=light island=true
+    row header w=fill h=44 align=center justify=between pl=20 pr=8
+      row profile w=44 h=44 align=center role=button label=Profile
+        image avatar "lib:portrait-04" w=36 h=36 radius=full fit=cover alt="Your profile photo"
+      row tools gap=4 align=center
+        row search w=44 h=44 align=center justify=center role=button label=Search
+          icon glyph "ph:magnifying-glass" size=24 color=$bone
+        row alerts w=44 h=44 align=center justify=center role=button label=Notifications
+          icon glyph "ph:bell" size=24 color=$bone
+    col balance w=fill px=20 pt=16 gap=4
+      text label "Total balance" font=Geist size=16 lh=20 color=$ash
+      text amount "$48,216" font=Geist size=57 lh=64 weight=500 tracking=-2.4 color=$bone
+        span ".40" color=$ash
+      text delta "+$1,180.25" font=Geist size=13 lh=16 weight=500 color=$gain
+        span " in December" color=$ash weight=400
+    row actions w=fill px=20 pt=24 gap=8
+      Action "Send" icon=ph:arrow-up-right bg=$rufous fg=$onRufous
+      Action "Request" icon=ph:arrow-down-left
+      Action "Exchange" icon=ph:arrows-left-right
+      Action "Top up" icon=ph:plus
+    row cards w=fill h=192 pl=20 pt=24 gap=12 clip=true ignore=overflow,outside,clipped
+      BankCard "Metal" digits=4417
+      BankCard "Virtual" digits=2926 from=#4A5A70 to=#2A3444 feather=#0A0F17 bar=#A9BBD4
+    col recent w=fill px=20 pt=12
+      row head w=fill h=44 align=center justify=between
+        text title "Recent" font=Geist size=19 lh=24 weight=600 tracking=-0.3 color=$bone
+        row all h=44 align=center role=button justify=end minw=44
+          text label "See all" font=Geist size=13 lh=16 weight=500 color=$ash
+      Txn "Pellegrini Café" meta="Today, 08:41" amount=−$4.80 icon=ph:coffee
+      Txn "Maya Okafor" meta="Yesterday, 19:26" amount=+$62.00 photo=lib:portrait-07 tint=$gain
+      Txn "Northline Rail" meta="Yesterday, 07:58" amount=−$38.50 icon=ph:train
+    spacer
+    row tabs w=fill h=56 px=12 align=center fill=$night stroke=1,$hairline sides=top
+      Tab "Home" icon=ph:house-fill tone=$rufous
+      Tab "Cards" icon=ph:credit-card
+      Tab "Insights" icon=ph:chart-bar
+      Tab "Savings" icon=ph:piggy-bank
+    HomeIndicator tone=light

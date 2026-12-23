@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus 5.6 vs 5.5: cost, speed and results with real tools</title>
+<meta name="description" content="Claude Opus 5.6 vs Opus 5.5 on the same eight sentences with the same tools: games you can play, a voxel town, a track, a poster. Time, cost and tool calls for each.">
+<link rel="canonical" href="https://mikamika06.github.io/opus-5-6-vs-5-5/">
+<meta name="theme-color" content="#040907">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Opus 5.6 vs Opus 5.5: the same sentence, the same tool">
+<meta property="og:description" content="Claude Opus 5.6 vs Opus 5.5 on the same eight sentences with the same tools: games you can play, a voxel town, a track, a poster. Time, cost and tool calls for each.">
+<meta property="og:url" content="https://mikamika06.github.io/opus-5-6-vs-5-5/">
+<meta property="og:image" content="https://mikamika06.github.io/opus-5-6-vs-5-5/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Opus 5.5 and Opus 5.6 results side by side">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Opus 5.6 vs Opus 5.5: the same sentence, the same tool">
+<meta name="twitter:description" content="Claude Opus 5.6 vs Opus 5.5 on the same eight sentences with the same tools: games you can play, a voxel town, a track, a poster. Time, cost and tool calls for each.">
+<meta name="twitter:image" content="https://mikamika06.github.io/opus-5-6-vs-5-5/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040907'/%3E%3Cpath d='M16 5v22' stroke='%2386d9b0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23e8ede8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="media/hero-town.webp" fetchpriority="high">
+<style>:root{--bg:#040907;--bg2:#08120e;--ink:#e8ede8;--mut:#9aa9a1;--dim:#66756d;--line:rgba(220,240,230,.09);--line2:rgba(220,240,230,.16);--panel:rgba(255,255,255,.025);--mint:#86d9b0;--mint-ink:#03170d;--a:#d8c79b;--b:#8fd8b8;--r:14px;--max:1180px;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);background:radial-gradient(1200px 700px at 78% -8%,rgba(64,140,104,.20),transparent 62%),radial-gradient(900px 600px at 8% 30%,rgba(30,70,55,.16),transparent 70%),var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.beam{position:fixed;top:-20vh;right:14vw;width:34vw;height:120vh;pointer-events:none;background:linear-gradient(180deg,rgba(130,220,175,.10),rgba(130,220,175,.03) 45%,transparent 75%);transform:rotate(14deg);filter:blur(28px);z-index:0;animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.65}to{opacity:1}}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration-color:rgba(134,217,176,.45);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--mint)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+nav.top{display:flex;align-items:center;gap:34px;padding:30px 0 0;font-size:15px;color:var(--mut)}
+nav.top .mark{color:var(--ink);font-weight:600;letter-spacing:-.01em;margin-right:auto;text-decoration:none}
+nav.top a{text-decoration:none;transition:color .25s}
+nav.top a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(78vh,760px);padding-top:40px;padding-bottom:30px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:1.0;letter-spacing:-.035em;margin:0 0 22px;font-weight:700}
+.hero h1 span{display:block;color:var(--mut);font-weight:560;font-size:.46em;letter-spacing:-.02em;line-height:1.2;margin-top:14px}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#c3cec7;max-width:34em;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:var(--mint-ink);font-weight:600;font-size:16px;padding:14px 24px;border-radius:10px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px rgba(134,217,176,.55)}
+.ghost{color:var(--mut);margin-left:18px;font-size:15px;text-decoration:none}
+.ghost:hover{color:var(--ink)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:end;width:100%}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%)}
+.hero-art figcaption{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:12.5px;color:var(--dim);white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:10px 0 90px}
+.facts div{background:rgba(6,13,10,.92);padding:22px 24px}
+.facts b{display:block;font-size:28px;letter-spacing:-.02em;font-weight:650}
+.facts span{color:var(--mut);font-size:14px}
+h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 12px;font-weight:680}
+.kicker{font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin:0 0 16px}
+.sec{padding-bottom:110px}
+.intro{color:var(--mut);max-width:44em;margin:0 0 34px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{border:1px solid var(--line);border-radius:var(--r);overflow:auto;background:var(--panel)}
+.tbl th,.tbl td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{font-weight:550;color:var(--mut);font-size:13px;letter-spacing:.02em}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.w{white-space:normal;min-width:260px;color:#c9d3cd}
+.tbl a{text-decoration:none}
+.tbl a:hover{text-decoration:underline}
+.num{font-variant-numeric:tabular-nums}
+.va{color:var(--a)}.vb{color:var(--b)}
+.pair{padding-bottom:130px;scroll-margin-top:30px}
+.pair-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:22px}
+.say{font-size:19px;line-height:1.5;color:#d5ddd8;margin:6px 0 0;max-width:48em}
+.say:before{content:"\201C"}.say:after{content:"\201D"}
+.tool{color:var(--mut);font-size:14px;text-align:right;line-height:1.5}
+.tool b{color:var(--ink);font-weight:600}
+.stage{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.012));overflow:hidden}
+.tabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.tab{appearance:none;border:1px solid transparent;background:none;color:var(--mut);font:500 14px/1 var(--sans);padding:10px 14px;border-radius:9px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:rgba(255,255,255,.06);border-color:var(--line2);color:var(--ink)}
+.tab small{color:var(--dim);font-size:12px;margin-left:6px}
+.full{margin-left:auto;appearance:none;border:0;background:none;color:var(--dim);font:500 13px var(--sans);cursor:pointer;padding:8px 10px}
+.full:hover{color:var(--ink)}
+.panes{position:relative}
+.pane{display:none;position:relative}
+.pane.is-on{display:block;animation:fade .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pane iframe{display:block;width:100%;border:0;background:#000;aspect-ratio:var(--ar,16/9);max-height:82vh;opacity:0;transition:opacity .6s}
+.pane.is-loaded iframe{opacity:1}
+.pane[data-src]:not(.is-loaded):before{content:"Loading\2026";position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px}
+.pane:fullscreen iframe{max-height:none;height:100%;aspect-ratio:auto}
+.cmp{position:relative;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#020504;margin:0 auto}
+.cmp img{display:block;width:100%;height:auto;pointer-events:none}
+.cmp .cmp-a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .cmp-a img{height:100%;object-fit:cover}
+.cmp-h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:rgba(240,248,244,.9);box-shadow:0 0 18px rgba(0,0,0,.5);outline:none}
+.cmp-h:after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(6,14,10,.72);border:1.5px solid rgba(240,248,244,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.cmp-h:before{content:"\2039\00a0\203a";position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);z-index:1;color:#eef6f1;font-size:19px;letter-spacing:2px}
+.cmp.is-drag .cmp-h:after,.cmp-h:focus-visible:after{transform:scale(1.12)}
+.lab{position:absolute;top:14px;padding:6px 11px;border-radius:999px;font:600 12.5px/1 var(--sans);background:rgba(4,9,7,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line2);pointer-events:none;z-index:2}
+.lab.la{left:14px;color:var(--a)}.lab.lb{right:14px;color:var(--b)}
+.portrait .cmp{max-width:min(560px,100%)}
+.portrait .stagepad{padding:26px 0;background:radial-gradient(600px 400px at 50% 40%,rgba(80,150,120,.10),transparent 70%)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--panel)}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card h3 i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ca h3 i{background:var(--a)}.cb h3 i{background:var(--b)}
+.card dl{display:grid;grid-template-columns:repeat(4,auto);gap:4px 18px;margin:0 0 14px;justify-content:start}
+.card dt{color:var(--dim);font-size:12.5px;grid-row:1}
+.card dd{margin:0;font-size:20px;font-weight:620;letter-spacing:-.01em;grid-row:2;font-variant-numeric:tabular-nums}
+.card p{margin:0;color:#c3cec7;font-size:15px}
+.verdict{margin:18px 0 0;padding:16px 20px;border-left:2px solid var(--mint);background:rgba(134,217,176,.05);border-radius:0 10px 10px 0;color:#d4ddd8}
+.verdict b{color:var(--ink)}
+.cmd{margin-top:14px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35);padding:4px 4px 4px 14px}
+.cmd code{flex:1;font:13px/1.5 var(--mono);color:#b9c7bf;white-space:nowrap;overflow-x:auto;padding:9px 0;scrollbar-width:thin}
+.copy{appearance:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:500 12.5px var(--sans);padding:8px 12px;border-radius:7px;cursor:pointer;flex:none}
+.copy:hover{background:rgba(255,255,255,.08)}
+.note{font-size:13.5px;color:var(--dim);margin:10px 0 0}
+.auds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.aud{background:#060d0a;padding:26px 24px 22px;--off:rgba(220,235,228,.18)}
+.aud.a{--on:#d8c79b}.aud.b{--on:#8fd8b8}
+.aud-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.aud-b{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .25s;flex:none}
+.aud-b:hover{background:rgba(255,255,255,.1);transform:scale(1.04)}
+.aud-b svg{width:18px;height:18px;fill:currentColor}
+.aud-b .ps{display:none}.is-playing .aud-b .ps{display:block}.is-playing .aud-b .pl{display:none}
+.aud-n{font-weight:600;line-height:1.3}
+.aud-n small{display:block;color:var(--mut);font-weight:400;font-size:13.5px}
+.aud canvas{width:100%;height:92px;display:block;cursor:pointer}
+.aud-t{display:block;text-align:right;color:var(--dim);font:12.5px var(--mono);margin-top:8px}
+.method p,.method li{color:#c3cec7;max-width:50em}
+.method li{margin:0 0 8px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-size:18px;font-weight:560;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:6px;top:15px;font-size:22px;color:var(--mut);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:#c3cec7;max-width:50em}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.beam{animation:none}.js .rv{opacity:1;transform:none;transition:none}.pane.is-on{animation:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:24px}.hero-art{justify-self:center;max-width:440px;order:-1;margin-bottom:-30px}.facts{grid-template-columns:repeat(2,1fr)}.stats,.auds{grid-template-columns:1fr}.pair-head{grid-template-columns:1fr}.tool{text-align:left}nav.top{gap:20px}nav.top .opt{display:none}}
+@media (max-width:520px){.wrap{padding:0 18px}.card dl{grid-template-columns:repeat(2,auto)}.card dt:nth-of-type(n+3){grid-row:3}.card dd:nth-of-type(n+3){grid-row:4}.ghost{display:block;margin:16px 0 0}}</style>
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://mikamika06.github.io/opus-5-6-vs-5-5/#article","headline":"Opus 5.6 vs 5.5: cost, speed and results with real tools","description":"Claude Opus 5.6 vs Opus 5.5 on the same eight sentences with the same tools: games you can play, a voxel town, a track, a poster. Time, cost and tool calls for each.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","url":"https://mikamika06.github.io/opus-5-6-vs-5-5/","image":"https://mikamika06.github.io/opus-5-6-vs-5-5/og.png","author":{"@type":"Person","name":"mikamika06","url":"https://github.com/mikamika06"},"about":[{"@type":"SoftwareApplication","name":"Claude Opus 5.6","applicationCategory":"Large language model"},{"@type":"SoftwareApplication","name":"Claude Opus 5.5","applicationCategory":"Large language model"}]},{"@type":"Dataset","name":"Opus 5.6 vs Opus 5.5: paired runs with real tools","description":"Eight paired Claude Code sessions run on 23 December 2026: each sentence was given once to claude-opus-5-5 and once to claude-opus-5-6, in an empty folder with one tool's MCP server and nothing else. For each session: total time, model time, cost as reported by Claude Code, tool calls and output tokens.","url":"https://mikamika06.github.io/opus-5-6-vs-5-5/","distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://mikamika06.github.io/opus-5-6-vs-5-5/pairs.json"},"creator":{"@type":"Person","name":"mikamika06"},"temporalCoverage":"2026-12-23","variableMeasured":["wall-clock time","model time","cost in USD","tool calls","output tokens"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Opus 5.6 more expensive than Opus 5.5?","acceptedAnswer":{"@type":"Answer","text":"Usually, per task, in these runs. Over the eight pairs 5.6 cost $4.88 and 5.5 cost $4.37, 1.12×. Per pair the ratio ran from 0.58× (the shooter, where 5.5 spent 25 edits and 11 playtests debugging) to 2.24× (the kart racer, where 5.6 designed its own track). 5.6 was cheaper in 2 of 8 pairs. Costs are what Claude Code reports for each session."}},{"@type":"Question","name":"Is Opus 5.6 faster than Opus 5.5?","acceptedAnswer":{"@type":"Answer","text":"Not overall. Model time for all eight tasks was 13.0 minutes for 5.6 and 12.3 for 5.5, 1.06×. 5.6 was quicker in the shooter and the platformer level, where 5.5 struggled, and slower in the other six, from 1.02× on the voxel town to 3× on the poster. It wrote 1.16× the output tokens."}},{"@type":"Question","name":"Is Opus 5.6 better at coding than Opus 5.5?","acceptedAnswer":{"@type":"Answer","text":"In the three Playset games both models shipped games that passed the engine’s checks and bot playtests. 5.6 wrote more of the game itself: 39 lines against 8 in the kart racer, 184 against 137 in the shooter and 175 against 118 in the bunny game, with mechanics nobody asked for. In the shooter 5.5 needed 25 edits and 11 playtests to make its waves finish; 5.6 needed 19 edits and 7 playtests and fixed three bugs of its own. We did not measure code quality beyond those checks."}},{"@type":"Question","name":"Does Opus 5.6 use more of my usage limit?","acceptedAnswer":{"@type":"Answer","text":"We did not measure plan limits. What we measured is cost and tokens per session: over the eight pairs 5.6 wrote 1.16× the output tokens of 5.5 and cost 1.12× as much. A task where 5.6 adds its own ideas cost up to 2.2×; a task where 5.5 had to debug cost less with 5.6."}},{"@type":"Question","name":"Is Opus 5.6 better at design?","acceptedAnswer":{"@type":"Answer","text":"In seven of eight pairs 5.6 added a design idea of its own: its own race circuit, a boss and a banner to defend, golden bunnies, an olive-and-record poster image, a feather card taken from the app’s name, a level with an enemy, a bridge to a cottage across the lake. The lo-fi track was a draw on earful’s mix measures. Judge the pictures yourself with the sliders."}},{"@type":"Question","name":"Can I run these comparisons myself?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each pair has a one-line command; run it in an empty folder with the tool on your PATH, once with claude-opus-5-6 and once with claude-opus-5-5. voxyard, earful and Affiche are public. Playset, Underpaint and Ledge are not released yet."}}]}]}</script>
+</head>
+<body>
+<div class="beam" aria-hidden="true"></div>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="mark" href="./">opus 5.6 vs 5.5</a><a href="#pairs">Pairs</a><a class="opt" href="#method">Method</a><a href="#faq">FAQ</a></nav></header>
+<main>
+<section class="wrap hero">
+<div><h1>Opus 5.6 vs Opus&nbsp;5.5 <span>on the same sentence, with real tools</span></h1>
+<p class="lede">We gave Claude Opus 5.6 and Opus 5.5 the same sentence and the same tool, eight times. In seven pairs 5.6 added design of its own, from its own race circuit to a boss wave. It cost 0.58× to 2.2× what 5.5 did per task and 1.12× over all eight, and it came out cheaper in the two tasks where 5.5 spent its session debugging or searching.</p>
+<a class="btn" href="#pairs">Compare 8 pairs</a><a class="ghost" href="#method">How it was measured</a></div>
+<figure class="hero-art"><img src="media/hero-town.webp" width="1000" height="1000" alt="Opus 5.6&#x27;s voxel town at night: a castle with blue towers, a church, lit houses and a bridge over a lake" fetchpriority="high" decoding="async"><figcaption>Opus 5.6’s town in voxyard, one sentence</figcaption></figure>
+</section>
+<div class="wrap"><div class="facts"><div><b>8</b><span>pairs, one run per model</span></div><div><b>1.12×</b><span>5.6’s total cost: $4.88 vs $4.37</span></div><div><b>1.06×</b><span>5.6’s total model time: 13.0 vs 12.3 min</span></div><div><b>2 of 8</b><span>pairs where 5.6 was cheaper</span></div></div></div>
+<section class="wrap sec rv" id="pairs" aria-labelledby="h-pairs"><p class="kicker">At a glance</p><h2 id="h-pairs">8 sentences, two models, the same tool each time</h2>
+<p class="intro">Each row is one sentence given to both models in an empty folder with one tool’s MCP server and nothing else. Model time is the time spent waiting on the model; the total in each pair below also includes the tool’s own work. Colours: <span class="va">Opus 5.5</span> → <span class="vb">Opus 5.6</span>.</p>
+<div class="tbl"><table><thead><tr><th>Task</th><th>Tool</th><th>Model time</th><th>Cost</th><th>Tool calls</th><th>What changed</th></tr></thead><tbody><tr><td><a href="#kart">Kart racer</a></td><td>Playset</td>
+<td class="num"><span class="va">30 s</span> → <span class="vb">1 min 2 s</span></td>
+<td class="num"><span class="va">$0.25</span> → <span class="vb">$0.56</span> <span style="color:var(--dim)">(2.24×)</span></td>
+<td class="num"><span class="va">14</span> → <span class="vb">35</span></td>
+<td class="w">5.6 drew its own circuit around a volcano; 5.5 used the preset oval.</td></tr><tr><td><a href="#skeleton">Twin-stick shooter</a></td><td>Playset</td>
+<td class="num"><span class="va">3 min 4 s</span> → <span class="vb">1 min 48 s</span></td>
+<td class="num"><span class="va">$1.25</span> → <span class="vb">$0.72</span> <span style="color:var(--dim)">(0.58×)</span></td>
+<td class="num"><span class="va">58</span> → <span class="vb">43</span></td>
+<td class="w">5.6 added a banner to defend, three enemy types and a boss, and cost less.</td></tr><tr><td><a href="#bunny">Bunny bop</a></td><td>Playset</td>
+<td class="num"><span class="va">1 min 10 s</span> → <span class="vb">1 min 30 s</span></td>
+<td class="num"><span class="va">$0.45</span> → <span class="vb">$0.58</span> <span style="color:var(--dim)">(1.30×)</span></td>
+<td class="num"><span class="va">26</span> → <span class="vb">42</span></td>
+<td class="w">5.6 added golden bunnies that replant carrots and a streak; it cost 1.3×.</td></tr><tr><td><a href="#jazz">Jazz night poster</a></td><td>Affiche</td>
+<td class="num"><span class="va">24 s</span> → <span class="vb">1 min 12 s</span></td>
+<td class="num"><span class="va">$0.26</span> → <span class="vb">$0.47</span> <span style="color:var(--dim)">(1.81×)</span></td>
+<td class="num"><span class="va">6</span> → <span class="vb">9</span></td>
+<td class="w">5.6 drew an olive-and-record image; 5.5 used the saxophone clip art.</td></tr><tr><td><a href="#town">Voxel town</a></td><td>voxyard</td>
+<td class="num"><span class="va">3 min 56 s</span> → <span class="vb">4 min</span></td>
+<td class="num"><span class="va">$1.18</span> → <span class="vb">$1.29</span> <span style="color:var(--dim)">(1.10×)</span></td>
+<td class="num"><span class="va">30</span> → <span class="vb">40</span></td>
+<td class="w">About the same cost; 5.6 joined the bridge to the town and walked it to check every door.</td></tr><tr><td><a href="#lofi">Lo-fi beat</a></td><td>earful</td>
+<td class="num"><span class="va">50 s</span> → <span class="vb">1 min 7 s</span></td>
+<td class="num"><span class="va">$0.29</span> → <span class="vb">$0.40</span> <span style="color:var(--dim)">(1.37×)</span></td>
+<td class="num"><span class="va">4</span> → <span class="vb">4</span></td>
+<td class="w">Both land in the range of lo-fi records on 6 of 6 measures; 5.6 cost more.</td></tr><tr><td><a href="#kestrel">Banking app screen</a></td><td>Underpaint</td>
+<td class="num"><span class="va">49 s</span> → <span class="vb">1 min 27 s</span></td>
+<td class="num"><span class="va">$0.30</span> → <span class="vb">$0.61</span> <span style="color:var(--dim)">(1.99×)</span></td>
+<td class="num"><span class="va">6</span> → <span class="vb">13</span></td>
+<td class="w">5.6 took its accent colour and card art from the kestrel; it cost 2×.</td></tr><tr><td><a href="#tower">Platformer level</a></td><td>Ledge</td>
+<td class="num"><span class="va">1 min 35 s</span> → <span class="vb">52 s</span></td>
+<td class="num"><span class="va">$0.39</span> → <span class="vb">$0.26</span> <span style="color:var(--dim)">(0.67×)</span></td>
+<td class="num"><span class="va">8</span> → <span class="vb">6</span></td>
+<td class="w">5.6 made five storeys with an enemy and proved all 9 coins, for less.</td></tr></tbody></table></div></section>
+<div class="wrap"><section class="pair rv" id="kart" aria-labelledby="h-kart">
+<div class="pair-head"><div><p class="kicker">01 · Playset · 3D game</p><h2 id="h-kart">A kart racer on a tropical island</h2><p class="say">Use playset to make a kart racing game on a tropical island where I race five rivals over three laps, then export it as a web page.</p></div>
+<div class="tool">Made with <b>Playset</b><br>a 3D game engine for agents (Unity-like)</div></div>
+<div class="stage"><div class="tabs" role="tablist"><button class="tab" type="button" data-view="cmp" aria-selected="true">Compare</button><button class="tab" type="button" data-view="a" aria-selected="false">Play Opus 5.5’s <small>3.2 MB</small></button><button class="tab" type="button" data-view="b" aria-selected="false">Play Opus 5.6’s <small>3.2 MB</small></button><button class="full" type="button">Full screen</button></div><div class="panes"><div class="pane is-on" data-view="cmp"><div class="cmp" style="max-width:none"><img src="media/kart-56.webp" srcset="media/kart-56-800.webp 800w, media/kart-56.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.6&#x27;s kart track: a winding circuit with a hairpin and S-bends around a volcano, seen from above" loading="lazy" decoding="async">
+<div class="cmp-a"><img src="media/kart-55.webp" srcset="media/kart-55-800.webp 800w, media/kart-55.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.5&#x27;s kart track: a plain oval around a round island, seen from above" loading="lazy" decoding="async"></div>
+<span class="lab la">Opus 5.5</span><span class="lab lb">Opus 5.6</span>
+<div class="cmp-h" role="slider" tabindex="0" aria-label="Drag to compare Opus 5.5 and Opus 5.6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div></div><div class="pane" data-view="a" data-src="play/kart-55.html" data-title="Opus 5.5&#x27;s kart racer" style="--ar:16/9" aria-hidden="true"></div><div class="pane" data-view="b" data-src="play/kart-56.html" data-title="Opus 5.6&#x27;s kart racer" style="--ar:16/9" aria-hidden="true"></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>4 min 48 s</dd><dt>Model time</dt><dd>30 s</dd><dt>Cost</dt><dd>$0.25</dd><dt>Tool calls</dt><dd>14</dd></dl>
+<p>Palm Cove Grand Prix: the engine&#x27;s ready-made island oval, palms and boost pads; the whole game is 8 lines. Novice bots win 3 of 6 races.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>18 min 4 s</dd><dt>Model time</dt><dd>1 min 2 s</dd><dt>Cost</dt><dd>$0.56</dd><dt>Tool calls</dt><dd>35</dd></dl>
+<p>Coconut Cup: its own 17-point circuit with a hairpin, S-bends and a volcano in the middle, huts and a windmill set on the terrain. Novice bots win 7 of 8.</p></div></div>
+<p class="verdict"><b>5.6 designed its own circuit; 5.5 took the preset oval.</b> 5.6 cost 2.2× as much and used 2.1× the model time. Most of its 18 minutes was Playset itself running playtests and clips on a busy laptop: 1,021 of 1,084 s.</p>
+<div class="cmd"><code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p &quot;Use playset to make a kart racing game on a tropical island where I race five rivals over three laps, then export it as a web page.&quot; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools mcp__playset --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;playset&quot;:{&quot;command&quot;:&quot;playset&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+</section><section class="pair rv" id="skeleton" aria-labelledby="h-skeleton">
+<div class="pair-head"><div><p class="kicker">02 · Playset · 3D game</p><h2 id="h-skeleton">A twin-stick shooter in a castle courtyard</h2><p class="say">Use playset to make a twin-stick shooter where a little robot defends a castle courtyard from waves of skeletons, then export it as a web page.</p></div>
+<div class="tool">Made with <b>Playset</b><br>a 3D game engine for agents (Unity-like)</div></div>
+<div class="stage"><div class="tabs" role="tablist"><button class="tab" type="button" data-view="cmp" aria-selected="true">Compare</button><button class="tab" type="button" data-view="a" aria-selected="false">Play Opus 5.5’s <small>3.2 MB</small></button><button class="tab" type="button" data-view="b" aria-selected="false">Play Opus 5.6’s <small>3.2 MB</small></button><button class="full" type="button">Full screen</button></div><div class="panes"><div class="pane is-on" data-view="cmp"><div class="cmp" style="max-width:none"><img src="media/skeleton-56.webp" srcset="media/skeleton-56-800.webp 800w, media/skeleton-56.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.6&#x27;s shooter: a courtyard with crenellated walls, towers and a banner, from above" loading="lazy" decoding="async">
+<div class="cmp-a"><img src="media/skeleton-55.webp" srcset="media/skeleton-55-800.webp 800w, media/skeleton-55.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.5&#x27;s shooter: a castle courtyard with skeletons, from above" loading="lazy" decoding="async"></div>
+<span class="lab la">Opus 5.5</span><span class="lab lb">Opus 5.6</span>
+<div class="cmp-h" role="slider" tabindex="0" aria-label="Drag to compare Opus 5.5 and Opus 5.6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div></div><div class="pane" data-view="a" data-src="play/skeleton-55.html" data-title="Opus 5.5&#x27;s shooter" style="--ar:16/9" aria-hidden="true"></div><div class="pane" data-view="b" data-src="play/skeleton-56.html" data-title="Opus 5.6&#x27;s shooter" style="--ar:16/9" aria-hidden="true"></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>7 min 15 s</dd><dt>Model time</dt><dd>3 min 4 s</dd><dt>Cost</dt><dd>$1.25</dd><dt>Tool calls</dt><dd>58</dd></dl>
+<p>A walled courtyard with one kind of skeleton over 5 waves. Bots won 8 of 8 at every skill level, and it suggested making the game harder. It spent 25 edits and 11 playtests getting waves to finish.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>5 min 50 s</dd><dt>Model time</dt><dd>1 min 48 s</dd><dt>Cost</dt><dd>$0.72</dd><dt>Tool calls</dt><dd>43</dd></dl>
+<p>Crenellated walls and towers, a banner the skeletons try to cut down, three skeleton types and a Bone King boss, gems for triple shot. Novice bots win 3 of 8, good 8 of 8, expert 7 of 8.</p></div></div>
+<p class="verdict"><b>Here 5.6 was cheaper and quicker.</b> It cost 0.58× as much, with 0.59× the model time and 43 tool calls against 58, because 5.5 spent most of its session debugging. 5.6 also fixed three bugs of its own: a crash on some kills, a boss floating out of reach, hearts dropping outside the walls.</p>
+<div class="cmd"><code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p &quot;Use playset to make a twin-stick shooter where a little robot defends a castle courtyard from waves of skeletons, then export it as a web page.&quot; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools mcp__playset --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;playset&quot;:{&quot;command&quot;:&quot;playset&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+</section><section class="pair rv" id="bunny" aria-labelledby="h-bunny">
+<div class="pair-head"><div><p class="kicker">03 · Playset · 3D game</p><h2 id="h-bunny">A bop-the-bunnies game in a vegetable garden</h2><p class="say">Use playset to make a click-to-play game where I bop the bunnies popping out of a vegetable garden before they eat all the carrots, then export it as a web page.</p></div>
+<div class="tool">Made with <b>Playset</b><br>a 3D game engine for agents (Unity-like)</div></div>
+<div class="stage"><div class="tabs" role="tablist"><button class="tab" type="button" data-view="cmp" aria-selected="true">Compare</button><button class="tab" type="button" data-view="a" aria-selected="false">Play Opus 5.5’s <small>3.2 MB</small></button><button class="tab" type="button" data-view="b" aria-selected="false">Play Opus 5.6’s <small>3.2 MB</small></button><button class="full" type="button">Full screen</button></div><div class="panes"><div class="pane is-on" data-view="cmp"><div class="cmp" style="max-width:none"><img src="media/bunny-56.webp" srcset="media/bunny-56-800.webp 800w, media/bunny-56.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.6&#x27;s bunny game: three long vegetable beds with burrows and carrots, pumpkins and a scarecrow" loading="lazy" decoding="async">
+<div class="cmp-a"><img src="media/bunny-55.webp" srcset="media/bunny-55-800.webp 800w, media/bunny-55.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.5&#x27;s bunny game: nine burrows in a fenced garden with carrots, a barn behind" loading="lazy" decoding="async"></div>
+<span class="lab la">Opus 5.5</span><span class="lab lb">Opus 5.6</span>
+<div class="cmp-h" role="slider" tabindex="0" aria-label="Drag to compare Opus 5.5 and Opus 5.6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div></div><div class="pane" data-view="a" data-src="play/bunny-55.html" data-title="Opus 5.5&#x27;s bunny game" style="--ar:16/9" aria-hidden="true"></div><div class="pane" data-view="b" data-src="play/bunny-56.html" data-title="Opus 5.6&#x27;s bunny game" style="--ar:16/9" aria-hidden="true"></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>1 min 13 s</dd><dt>Model time</dt><dd>1 min 10 s</dd><dt>Cost</dt><dd>$0.45</dd><dt>Tool calls</dt><dd>26</dd></dl>
+<p>9 burrows and 12 carrots in a fenced garden with a scarecrow, a barn and a windmill. Bop 25 to win; after 15, two bunnies can pop up at once. Novice bots win 5 of 8. It fixed a crash when two bunnies went for the same carrot.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>3 min 26 s</dd><dt>Model time</dt><dd>1 min 30 s</dd><dt>Cost</dt><dd>$0.58</dd><dt>Tool calls</dt><dd>42</dd></dl>
+<p>12 burrows across three vegetable beds. Carrots tremble just before they are eaten, every 12th bunny is golden and replants a carrot when bopped, and bops in a row build a streak. Bop 40 to win. Novice bots win 12 of 16.</p></div></div>
+<p class="verdict"><b>5.6 added mechanics of its own: golden bunnies, streaks, a warning tremble.</b> It cost 1.30× as much, with 1.29× the model time, 42 tool calls against 26 and 15 playtests to tune the difficulty.</p>
+<div class="cmd"><code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p &quot;Use playset to make a click-to-play game where I bop the bunnies popping out of a vegetable garden before they eat all the carrots, then export it as a web page.&quot; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools mcp__playset --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;playset&quot;:{&quot;command&quot;:&quot;playset&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+</section><section class="pair rv" id="jazz" aria-labelledby="h-jazz">
+<div class="pair-head"><div><p class="kicker">04 · Affiche · poster</p><h2 id="h-jazz">A poster for a jazz night</h2><p class="say">Design a poster for a jazz night at a small bar on Friday 14 March, doors 21:00</p></div>
+<div class="tool">Made with <b><a href="https://github.com/mikamika06/affiche">Affiche</a></b><br>posters and print for agents (Canva-like)</div></div>
+<div class="stage portrait"><div class="stagepad"><div class="cmp" style="max-width:560px"><img src="media/jazz-56.webp" width="1000" height="1414" alt="Opus 5.6&#x27;s poster: mustard background, huge black JAZZ, a vinyl record with an olive on a cocktail pick" loading="lazy" decoding="async">
+<div class="cmp-a"><img src="media/jazz-55.webp" width="1000" height="1414" alt="Opus 5.5&#x27;s poster: black background, a gold saxophone, Jazz Night in a serif" loading="lazy" decoding="async"></div>
+<span class="lab la">Opus 5.5</span><span class="lab lb">Opus 5.6</span>
+<div class="cmp-h" role="slider" tabindex="0" aria-label="Drag to compare Opus 5.5 and Opus 5.6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>25 s</dd><dt>Model time</dt><dd>24 s</dd><dt>Cost</dt><dd>$0.26</dd><dt>Tool calls</dt><dd>6</dd></dl>
+<p>A black poster with Affiche&#x27;s built-in saxophone illustration and “Jazz Night” in a high-contrast serif, the date and doors in a row at the bottom.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>1 min 14 s</dd><dt>Model time</dt><dd>1 min 12 s</dd><dt>Cost</dt><dd>$0.47</dd><dt>Tool calls</dt><dd>9</dd></dl>
+<p>Its own image: a record whose label is a martini olive and whose tonearm is the cocktail pick, under a huge condensed “JAZZ” on mustard yellow.</p></div></div>
+<p class="verdict"><b>5.6 drew an idea; 5.5 placed clip art.</b> 5.6 cost 1.8× as much and used 3× the model time. Both noticed that 14 March 2027 is a Sunday and asked before printing.</p>
+<div class="cmd"><code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p &quot;Design a poster for a jazz night at a small bar on Friday 14 March, doors 21:00 Use the affiche tools and save the final design as PNG and PDF in this folder.&quot; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools &quot;mcp__affiche__*&quot; --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;affiche&quot;:{&quot;command&quot;:&quot;affiche&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+<p class="note">Opus 5.5 ran this sentence six times on different Affiche builds; every run made a black and gold “Jazz Night” poster with a saxophone, for $0.19 to $0.38. The pair uses the run on the same build as 5.6.</p></section><section class="pair rv" id="town" aria-labelledby="h-town">
+<div class="pair-head"><div><p class="kicker">05 · voxyard · voxel build</p><h2 id="h-town">A medieval town on a hill by a lake</h2><p class="say">Build a medieval town on the hill by the lake: a castle with towers at the top, houses with colorful roofs on the slope below it, a market square with a well, a church with a bell tower, and a bridge over the water, then show me a picture.</p></div>
+<div class="tool">Made with <b><a href="https://github.com/mikamika06/voxyard">voxyard</a></b><br>a voxel world for agents (Minecraft-like)</div></div>
+<div class="stage"><div class="tabs" role="tablist"><button class="tab" type="button" data-view="cmp" aria-selected="true">Compare</button><button class="tab" type="button" data-view="a" aria-selected="false">Explore Opus 5.5’s <small>1 MB</small></button><button class="tab" type="button" data-view="b" aria-selected="false">Explore Opus 5.6’s <small>1 MB</small></button><button class="full" type="button">Full screen</button></div><div class="panes"><div class="pane is-on" data-view="cmp"><div class="cmp" style="max-width:none"><img src="media/town-56.webp" srcset="media/town-56-800.webp 800w, media/town-56.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.6&#x27;s voxel town at golden hour: a castle with a tall keep, a church tower, dense houses and a stone bridge with a sailboat" loading="lazy" decoding="async">
+<div class="cmp-a"><img src="media/town-55.webp" srcset="media/town-55-800.webp 800w, media/town-55.webp 1600w" sizes="(max-width: 900px) 100vw, 1130px" width="1600" height="900" alt="Opus 5.5&#x27;s voxel town at golden hour: a castle on the right, a church on the left, houses between and a bridge apart by the lake" loading="lazy" decoding="async"></div>
+<span class="lab la">Opus 5.5</span><span class="lab lb">Opus 5.6</span>
+<div class="cmp-h" role="slider" tabindex="0" aria-label="Drag to compare Opus 5.5 and Opus 5.6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div></div><div class="pane" data-view="a" data-src="voxyard/index.html?world=town-55.vxy" data-title="Opus 5.5&#x27;s town in the voxyard viewer" style="--ar:16/9" aria-hidden="true"></div><div class="pane" data-view="b" data-src="voxyard/index.html?world=town-56.vxy" data-title="Opus 5.6&#x27;s town in the voxyard viewer" style="--ar:16/9" aria-hidden="true"></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>4 min 7 s</dd><dt>Model time</dt><dd>3 min 56 s</dd><dt>Cost</dt><dd>$1.18</dd><dt>Tool calls</dt><dd>30</dd></dl>
+<p>A spread-out town: a hilltop castle with four blue-roofed towers and a red keep, 10 cottages on terraces, a market square with a roofed well and four stalls, a white church with a bell tower. Its bridge stands on its own; 5.5 said no road joins it to the town.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>4 min 37 s</dd><dt>Model time</dt><dd>4 min</dd><dt>Cost</dt><dd>$1.29</dd><dt>Tool calls</dt><dd>40</dd></dl>
+<p>A tighter town: the castle with a taller keep and banners, 11 houses with chimneys, a market terrace, a church with a golden bell, a stone bridge to a cottage across the water and a sailboat. It walked a character to every door and fixed a floor that blocked the keep.</p></div></div>
+<p class="verdict"><b>Nearly the same price and model time; 5.6 checked its town on foot.</b> 5.6 cost 1.10× as much, with 1.02× the model time and 40 tool calls against 30. Both final checks have no errors, and each model left a few warnings it judged deliberate.</p>
+<div class="cmd"><code>voxyard new world.vxy --seed 3 &amp;&amp; CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p &quot;Build a medieval town on the hill by the lake: a castle with towers at the top, houses with colorful roofs on the slope below it, a market square with a well, a church with a bell tower, and a bridge over the water, then show me a picture.&quot; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools mcp__voxyard --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;voxyard&quot;:{&quot;command&quot;:&quot;voxyard&quot;,&quot;args&quot;:[&quot;mcp&quot;,&quot;world.vxy&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+<p class="note">Pictures are voxyard renders of each final world with the same camera settings (diorama, golden hour), framed on what each model built. Explore opens voxyard’s browser viewer on the saved world: drag to orbit, and step through the build.</p></section><section class="pair rv" id="lofi" aria-labelledby="h-lofi">
+<div class="pair-head"><div><p class="kicker">06 · earful · music</p><h2 id="h-lofi">A one-minute lo-fi beat</h2><p class="say">Make a 1-minute lo-fi hip-hop beat for late-night studying: dusty drums, a warm Rhodes, upright bass and a lazy melody.</p></div>
+<div class="tool">Made with <b><a href="https://github.com/mikamika06/earful">earful</a></b><br>a DAW for agents (Ableton-like)</div></div>
+<div class="stage"><div class="auds"><div class="aud a" data-src="audio/lofi-55.mp3" data-dur="62.0" data-peaks="[0.68, 0.484, 0.282, 0.385, 0.155, 0.61, 0.616, 0.51, 0.159, 0.131, 0.843, 0.684, 0.58, 0.723, 0.904, 0.748, 0.812, 0.671, 0.795, 0.7, 0.872, 0.977, 0.769, 0.711, 0.664, 0.72, 1.0, 0.661, 0.623, 0.826, 0.827, 0.919, 0.775, 0.73, 0.778, 0.846, 0.915, 0.91, 0.784, 0.907, 0.726, 0.811, 0.948, 0.795, 0.776, 0.834, 0.817, 0.995, 0.806, 0.703, 0.862, 0.909, 0.864, 0.907, 0.74, 0.849, 0.792, 0.867, 0.985, 0.78, 0.74, 0.816, 0.716, 0.917, 0.775, 0.74, 0.762, 0.932, 0.72, 0.953, 0.72, 0.911, 0.753, 0.983, 0.688, 0.56, 0.403, 0.505, 0.57, 0.558, 0.739, 0.632, 0.518, 0.169, 0.361, 0.948, 0.774, 0.783, 0.698, 0.672, 0.829, 0.721, 0.767, 0.723, 0.829, 0.799, 0.724, 0.375, 0.155, 0.242, 0.161, 0.245, 0.109, 0.091, 0.05, 0.063, 0.021, 0.001, 0.0, 0.0]">
+<div class="aud-top"><button class="aud-b" type="button" aria-label="Play Opus 5.5's track"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ps" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><div class="aud-n">Opus 5.5: 3AM Margins<small>80 BPM, D minor</small></div></div>
+<canvas aria-hidden="true"></canvas><span class="aud-t">0:00 / 1:02</span></div><div class="aud b" data-src="audio/lofi-56.mp3" data-dur="60.0" data-peaks="[0.586, 0.458, 0.357, 0.354, 0.457, 0.452, 0.568, 0.491, 0.529, 0.553, 0.419, 0.803, 0.593, 0.638, 0.845, 0.813, 0.724, 0.917, 0.683, 0.488, 0.772, 0.858, 0.561, 0.921, 0.76, 0.746, 0.847, 0.635, 0.709, 0.793, 0.651, 0.826, 0.858, 0.789, 0.972, 0.605, 0.814, 0.917, 0.839, 0.74, 0.952, 0.707, 0.714, 0.83, 0.864, 0.592, 0.902, 0.821, 0.761, 0.89, 0.804, 0.692, 0.931, 0.746, 0.795, 1.0, 0.838, 0.759, 0.637, 0.509, 0.423, 0.585, 0.57, 0.616, 0.743, 0.532, 0.579, 0.575, 0.441, 0.832, 0.639, 0.649, 0.958, 0.863, 0.793, 0.868, 0.826, 0.804, 0.895, 0.729, 0.365, 0.943, 0.774, 0.845, 0.871, 0.804, 0.923, 0.705, 0.649, 0.964, 0.896, 0.883, 0.956, 0.541, 0.71, 0.733, 0.778, 0.847, 0.829, 0.562, 0.457, 0.698, 0.607, 0.503, 0.754, 0.41, 0.198, 0.079, 0.018, 0.002]">
+<div class="aud-top"><button class="aud-b" type="button" aria-label="Play Opus 5.6's track"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ps" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><div class="aud-n">Opus 5.6: Desk Lamp, 2 AM<small>76 BPM, D major</small></div></div>
+<canvas aria-hidden="true"></canvas><span class="aud-t">0:00 / 1:00</span></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>1 min 17 s</dd><dt>Model time</dt><dd>50 s</dd><dt>Cost</dt><dd>$0.29</dd><dt>Tool calls</dt><dd>4</dd></dl>
+<p>“3AM Margins”: 80 BPM in D minor over Dm9, Gm9, B♭maj9 and Am7, boom-bap drums with ghost snares, a vibraphone melody from 0:18 and a break with the drums out. Its last check had no errors or warnings.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>1 min 32 s</dd><dt>Model time</dt><dd>1 min 7 s</dd><dt>Cost</dt><dd>$0.40</dd><dt>Tool calls</dt><dd>4</dd></dl>
+<p>“Desk Lamp, 2 AM”: 76 BPM in D major over Gmaj9, F#7, Bm9, Em9 and A13, a break with keys and light percussion, a second melody, and an ending on a held Dmaj9. It left two checker flags on purpose: the A# of F#7 and some kick and bass overlap.</p></div></div>
+<p class="verdict"><b>A draw on the measurements, and 5.5 got there for less.</b> Both tracks are mastered to −14 LUFS and land inside the range of commercial lo-fi records on all six of earful’s mix measures. 5.6 cost 1.37× as much and used 1.35× the model time. Listen and pick.</p>
+<div class="cmd"><code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p &quot;Make a 1-minute lo-fi hip-hop beat for late-night studying: dusty drums, a warm Rhodes, upright bass and a lazy melody. Save the WAV and the MIDI in the current folder.&quot; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools mcp__earful --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;earful&quot;:{&quot;command&quot;:&quot;earful&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+<p class="note">The tracks play as 160 kbps MP3s made from the WAV files earful rendered. The mix measures (spectral centroid, 95% rolloff, 2 to 6 kHz share, stereo width, flatness and loss through a phone speaker) are earful’s own evaluation, run on the WAVs.</p></section><section class="pair rv" id="kestrel" aria-labelledby="h-kestrel">
+<div class="pair-head"><div><p class="kicker">07 · Underpaint · app screen</p><h2 id="h-kestrel">The home screen of a banking app</h2><p class="say">Design the home screen of Kestrel, a premium banking app: balance, cards, quick actions, recent transactions. iPhone, dark.</p></div>
+<div class="tool">Made with <b>Underpaint</b><br>app screens for agents (Figma-like)</div></div>
+<div class="stage portrait"><div class="stagepad"><div class="cmp" style="max-width:420px"><img src="media/kestrel-56.webp" width="786" height="1704" alt="Opus 5.6&#x27;s Kestrel home screen: dark, orange Send button, an orange card with a feather pattern, recent transactions" loading="lazy" decoding="async">
+<div class="cmp-a"><img src="media/kestrel-55.webp" width="786" height="1704" alt="Opus 5.5&#x27;s Kestrel home screen: dark, gold accent, bronze card, round action buttons, recent activity" loading="lazy" decoding="async"></div>
+<span class="lab la">Opus 5.5</span><span class="lab lb">Opus 5.6</span>
+<div class="cmp-h" role="slider" tabindex="0" aria-label="Drag to compare Opus 5.5 and Opus 5.6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>52 s</dd><dt>Model time</dt><dd>49 s</dd><dt>Cost</dt><dd>$0.30</dd><dt>Tool calls</dt><dd>6</dd></dl>
+<p>A near-black screen with one muted gold accent: a greeting with the customer’s name, the balance with a +2.4% tag, a bronze card, four round actions and three transactions. It switched two warnings off on purpose.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>1 min 32 s</dd><dt>Model time</dt><dd>1 min 27 s</dd><dt>Cost</dt><dd>$0.61</dd><dt>Tool calls</dt><dd>13</dd></dl>
+<p>Colours taken from the bird: one rufous orange for Send and the active tab, a Metal card with a fan of kestrel feathers it drew, dimmed cents on the balance. It read Underpaint’s taste and reference guides first; the final check found no problems.</p></div></div>
+<p class="verdict"><b>Two good screens; 5.6 built it around an idea.</b> 5.6 cost 2.0× as much, with 1.8× the model time and 13 tool calls against 6.</p>
+<div class="cmd"><code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p $&#x27;Design the home screen of Kestrel, a premium banking app: balance, cards, quick actions, recent transactions. iPhone, dark.\n\nUse only the Underpaint tools (mcp__underpaint__*) for this. Work in the current folder.&#x27; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools &quot;mcp__underpaint__*&quot; --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;underpaint&quot;:{&quot;command&quot;:&quot;underpaint&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+</section><section class="pair rv" id="tower" aria-labelledby="h-tower">
+<div class="pair-head"><div><p class="kicker">08 · Ledge · 2D level</p><h2 id="h-tower">A platformer level up a ruined tower</h2><p class="say">Use ledge to make a 2D platformer where a little explorer climbs a ruined tower, collecting coins, grabbing the key that opens a locked door and riding a moving platform over a spike pit to reach the flag at the top, and make sure a player can actually finish it.</p></div>
+<div class="tool">Made with <b>Ledge</b><br>2D levels for agents (Godot-like)</div></div>
+<div class="stage"><div class="tabs" role="tablist"><button class="tab" type="button" data-view="cmp" aria-selected="true">Compare</button><button class="tab" type="button" data-view="a" aria-selected="false">Play Opus 5.5’s <small>0.2 MB</small></button><button class="tab" type="button" data-view="b" aria-selected="false">Play Opus 5.6’s <small>0.2 MB</small></button><button class="full" type="button">Full screen</button></div><div class="panes"><div class="pane is-on" data-view="cmp"><div class="cmp" style="max-width:520px"><img src="media/tower-56.webp" width="1664" height="2412" alt="Opus 5.6&#x27;s level: five storeys of a ruined tower with an enemy and the solver&#x27;s route drawn on it" loading="lazy" decoding="async">
+<div class="cmp-a"><img src="media/tower-55.webp" width="1664" height="2412" alt="Opus 5.5&#x27;s level: three floors of a ruined tower with the solver&#x27;s route drawn on it" loading="lazy" decoding="async"></div>
+<span class="lab la">Opus 5.5</span><span class="lab lb">Opus 5.6</span>
+<div class="cmp-h" role="slider" tabindex="0" aria-label="Drag to compare Opus 5.5 and Opus 5.6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div></div><div class="pane" data-view="a" data-src="play/tower-55.html" data-title="Opus 5.5&#x27;s level" style="--ar:4/3" aria-hidden="true"></div><div class="pane" data-view="b" data-src="play/tower-56.html" data-title="Opus 5.6&#x27;s level" style="--ar:4/3" aria-hidden="true"></div></div></div>
+<div class="stats"><div class="card ca"><h3><i></i>Opus 5.5</h3><dl>
+<dt>Total time</dt><dd>19 min 57 s</dd><dt>Model time</dt><dd>1 min 35 s</dd><dt>Cost</dt><dd>$0.39</dd><dt>Tool calls</dt><dd>8</dd></dl>
+<p>Three floors: spike gaps, the key on a ledge, the locked door, then a moving platform over a 16-tile spike pit. The solver finishes it in 19.6 s, but 5.5 could not prove that one run can collect all 7 coins.</p></div><div class="card cb"><h3><i></i>Opus 5.6</h3><dl>
+<dt>Total time</dt><dd>6 min 1 s</dd><dt>Model time</dt><dd>52 s</dd><dt>Cost</dt><dd>$0.26</dd><dt>Tool calls</dt><dd>6</dd></dl>
+<p>Five storeys: spike corridors, a patrolling enemy in the key room, the locked door, then a moving platform over an 11-tile pit. The solver finishes it in 14.3 s with all 9 coins, and 5.6 replayed the winning inputs to confirm.</p></div></div>
+<p class="verdict"><b>5.6 built a taller level and proved it, for less.</b> It cost 0.67× as much, with 0.55× the model time and 6 tool calls against 8. Most of the total time is Ledge’s solver on a throttled laptop: 20 minutes for 5.5, which kept searching for the coins, and 6 for 5.6.</p>
+<div class="cmd"><code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p &quot;Use ledge to make a 2D platformer where a little explorer climbs a ruined tower, collecting coins, grabbing the key that opens a locked door and riding a moving platform over a spike pit to reach the flag at the top, and make sure a player can actually finish it.&quot; --model claude-opus-5-6 --tools &quot;&quot; --allowedTools mcp__ledge --strict-mcp-config --mcp-config &#x27;{&quot;mcpServers&quot;:{&quot;ledge&quot;:{&quot;command&quot;:&quot;ledge&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}}&#x27; --setting-sources &quot;&quot;</code><button class="copy" type="button">Copy</button></div>
+<p class="note">Play opens Ledge’s browser build of each level, which you can play with the arrow keys and Space. Its built-in check stops at 2.5 million states, so it says UNKNOWN on both towers; the results above come from the command-line check, where each model raised the limit (5.6’s proof visited 46.6 million states).</p></section></div>
+<section class="wrap sec method rv" id="method" aria-labelledby="h-method"><p class="kicker">Method</p><h2 id="h-method">How each pair was run</h2><ul><li><b>Same sentence, same tool.</b> Each pair is one sentence given to <code>claude -p</code> (Claude Code 2.1.357) twice, once with <code>--model claude-opus-5-5</code> and once with <code>--model claude-opus-5-6</code>, at the default effort. Both sides of a pair used the same build of the tool.</li><li><b>Clean harness.</b> Every session started in a new empty folder with only the tool’s MCP server (<code>--strict-mcp-config</code>), no built-in tools (<code>--tools ""</code>), and no settings, memory, skills or CLAUDE.md (<code>--setting-sources ""</code>, <code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1</code>).</li><li><b>Numbers.</b> All of them come from the <code>result</code> line of each session’s stream-json transcript: total time (<code>duration_ms</code>), model time (<code>duration_api_ms</code>), cost (<code>total_cost_usd</code>, as Claude Code reports it) and tool calls (the <code>tool_use</code> blocks). Bot win rates, solver times and mix measures are the tools’ own reports.</li><li><b>Model time is the fair speed number.</b> Total time includes the tools’ playtests, renders and searches, and the sessions ran on a busy laptop at low CPU priority, which slowed the tools far more than the model.</li><li><b>One run per side.</b> No run was retried for this page. For the kart, shooter, bunny and poster pairs the 5.5 side is a run that already existed and the 5.6 side is its first attempt; the 5.5 shooter is the one Playset’s gallery shows, picked from several earlier runs, which favours 5.5. The other four pairs ran both models back to back on 23 December. One run is a sample, not an average.</li><li><b>Pictures.</b> Game pictures are Playset screenshots of each exported game from the same camera; the town pictures are voxyard renders of each final world; poster, screen and level pictures are the tools’ own renders. What each model made is described from its final message and checked against the output.</li></ul></section>
+<section class="wrap sec faq rv" id="faq" aria-labelledby="h-faq"><p class="kicker">FAQ</p><h2 id="h-faq">Opus 5.6 vs 5.5: what people ask</h2><details><summary>Is Opus 5.6 more expensive than Opus 5.5?</summary><p>Usually, per task, in these runs. Over the eight pairs 5.6 cost $4.88 and 5.5 cost $4.37, 1.12×. Per pair the ratio ran from 0.58× (the shooter, where 5.5 spent 25 edits and 11 playtests debugging) to 2.24× (the kart racer, where 5.6 designed its own track). 5.6 was cheaper in 2 of 8 pairs. Costs are what Claude Code reports for each session.</p></details><details><summary>Is Opus 5.6 faster than Opus 5.5?</summary><p>Not overall. Model time for all eight tasks was 13.0 minutes for 5.6 and 12.3 for 5.5, 1.06×. 5.6 was quicker in the shooter and the platformer level, where 5.5 struggled, and slower in the other six, from 1.02× on the voxel town to 3× on the poster. It wrote 1.16× the output tokens.</p></details><details><summary>Is Opus 5.6 better at coding than Opus 5.5?</summary><p>In the three Playset games both models shipped games that passed the engine’s checks and bot playtests. 5.6 wrote more of the game itself: 39 lines against 8 in the kart racer, 184 against 137 in the shooter and 175 against 118 in the bunny game, with mechanics nobody asked for. In the shooter 5.5 needed 25 edits and 11 playtests to make its waves finish; 5.6 needed 19 edits and 7 playtests and fixed three bugs of its own. We did not measure code quality beyond those checks.</p></details><details><summary>Does Opus 5.6 use more of my usage limit?</summary><p>We did not measure plan limits. What we measured is cost and tokens per session: over the eight pairs 5.6 wrote 1.16× the output tokens of 5.5 and cost 1.12× as much. A task where 5.6 adds its own ideas cost up to 2.2×; a task where 5.5 had to debug cost less with 5.6.</p></details><details><summary>Is Opus 5.6 better at design?</summary><p>In seven of eight pairs 5.6 added a design idea of its own: its own race circuit, a boss and a banner to defend, golden bunnies, an olive-and-record poster image, a feather card taken from the app’s name, a level with an enemy, a bridge to a cottage across the lake. The lo-fi track was a draw on earful’s mix measures. Judge the pictures yourself with the sliders.</p></details><details><summary>Can I run these comparisons myself?</summary><p>Yes. Each pair has a one-line command; run it in an empty folder with the tool on your PATH, once with <code>claude-opus-5-6</code> and once with <code>claude-opus-5-5</code>. voxyard, earful and Affiche are public. Playset, Underpaint and Ledge are not released yet.</p></details></section>
+</main>
+<footer><div class="wrap"><span>Independent measurements; not affiliated with Anthropic. Tools: <a href="https://github.com/mikamika06/voxyard">voxyard</a>, <a href="https://github.com/mikamika06/earful">earful</a>, <a href="https://github.com/mikamika06/affiche">Affiche</a>, Playset, Underpaint and Ledge.</span><span>Measured 23 December 2026 · <a href="pairs.json">pairs.json</a> · <a href="llms.txt">llms.txt</a></span></div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

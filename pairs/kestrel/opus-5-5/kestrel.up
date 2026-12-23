@@ -1,0 +1,96 @@
+tokens
+  bg #0A0A0C
+  surface #141417
+  raised #1C1C21
+  line #26262C
+  ink #F4F4F5
+  muted #A1A1AA
+  subtle #8A8A94
+  accent #D4B07A
+  pos #5FD39A
+  display 44/48/600
+  title 19/24/600
+  body 15/20/500
+  small 13/18/400
+
+component Action label=Send icon=arrow-up-right
+  col root w=fill gap=8 align=center role=button
+    row disc w=52 h=52 radius=full fill=$raised stroke=$line align=center justify=center
+      icon glyph "{icon}" size=22 color=$ink sw=1.75
+    text name "{label}" style=$small weight=500 color=$muted
+
+component Txn title=Merchant detail=Category amount=-$0.00 icon=shopping-bag amountColor=$ink
+  row root w=fill h=60 gap=12 align=center role=button
+    row tile w=40 h=40 radius=12 fill=$raised align=center justify=center
+      icon glyph "{icon}" size=18 color=$ink sw=1.75
+    col body grow=1 gap=2
+      text name "{title}" style=$body color=$ink
+      text sub "{detail}" style=$small color=$subtle
+    text amt "{amount}" style=$body color={amountColor}
+
+component Tab label=Home icon=house color=$subtle
+  col root w=fill h=48 gap=4 align=center justify=center role=tab color={color}
+    icon glyph "{icon}" size=22 sw=1.75
+    text name "{label}" size=11 lh=14 weight=500
+
+screen Home w=393 h=852 fill=$bg
+  col page w=fill h=fill
+    row status w=fill h=54 px=28 pt=18 align=center justify=between color=$ink ignore=scale
+      text time "9:41" size=16 lh=20 weight=600
+      row sys gap=6 align=center
+        icon "signal" size=16 sw=2
+        icon "wifi" size=16 sw=2
+        icon "battery-full" size=20 sw=2
+    col content w=fill grow=1 px=20 pt=4 gap=20
+      row header w=fill align=center gap=12
+        image avatar "lib:portrait-03" w=40 h=40 radius=full fit=cover alt="Profile photo"
+        col hello grow=1 gap=0
+          text hi "Good evening" style=$small color=$subtle
+          text who "Amara Okafor" style=$body weight=600 color=$ink
+        row bellhit w=44 h=44 radius=full fill=$surface stroke=$line align=center justify=center role=button label=Notifications
+          icon "bell" size=20 color=$ink sw=1.75
+      col balance w=fill gap=8
+        text label "Total balance" style=$small color=$muted
+        text amount "$48,215.63" style=$display tracking=-1.4 color=$ink
+        row delta gap=8 align=center
+          row chip h=24 px=8 gap=4 radius=full fill=#5FD39A1F align=center
+            icon "trending-up" size=14 color=$pos sw=2
+            text pct "+2.4%" size=13 lh=16 weight=600 color=$pos
+          text since "+$1,128.40 this month" style=$small color=$subtle
+      row cards w=fill gap=12 ignore=outside,overflow overlap=ok
+        stack card w=300 h=168 radius=20 clip=true shadow=0,12,32,#00000066
+          image "art:grain/4" w=fill h=fill colors=#17140F,#6B5532,#2A2218,#C9A46A alt=""
+          rect w=fill h=fill fill=linear(160,#00000000,#00000099)
+          col face w=fill h=fill pad=20 justify=between
+            row w=fill align=center justify=between
+              text brand "KESTREL" size=13 lh=16 weight=700 tracking=2.4 color=#F4EBDC
+              text tier "Reserve" size=13 lh=16 weight=500 color=#E8D9BE
+            col w=fill gap=4
+              text num "•••• 4821" size=15 lh=20 weight=500 tracking=1.2 color=#F4EBDC
+              row w=fill align=end justify=between
+                text holder "AMARA OKAFOR" size=11 lh=14 weight=600 tracking=1.2 color=#E8D9BE
+                text exp "09/29" size=11 lh=14 weight=600 color=#E8D9BE
+        stack card2 w=300 h=168 radius=20 clip=true
+          image "art:aura/12" w=fill h=fill colors=#0F1116,#2B3445,#1A2030,#58657E alt=""
+          col face w=fill h=fill pad=20 justify=between
+            text brand "KESTREL" size=13 lh=16 weight=700 tracking=2.4 color=#E6EAF2
+            text num "•••• 0937" size=15 lh=20 weight=500 tracking=1.2 color=#E6EAF2
+      row actions w=fill gap=8
+        Action "Send" icon=arrow-up-right
+        Action "Request" icon=arrow-down-left
+        Action "Top up" icon=plus
+        Action "More" icon=layout-grid
+      col activity w=fill gap=0
+        row head w=fill align=center justify=between
+          text title "Recent activity" style=$title color=$ink
+          row seeall h=44 align=center role=link minw=44 pl=8
+            text "See all" style=$small weight=500 color=$accent
+        Txn "Blue Bottle Coffee" detail="Today, 8:14 AM · Food & drink" amount=−$6.75 icon=coffee
+        Txn "Salary — Northwind Ltd" detail="Yesterday · Income" amount=+$7,450.00 icon=briefcase amountColor=$pos
+        Txn "Apple One" detail="Dec 20 · Subscriptions" amount=−$37.95 icon=music
+    row tabbar w=fill pt=8 pb=34 px=12 fill=#0A0A0CF2 stroke=0,1,0,0,$line ignore=off-grid
+      Tab "Home" icon=house color=$ink
+      Tab "Cards" icon=credit-card
+      Tab "Payments" icon=arrow-left-right
+      Tab "Insights" icon=chart-pie
+      Tab "Profile" icon=user-round

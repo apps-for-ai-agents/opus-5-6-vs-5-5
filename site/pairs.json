@@ -1,0 +1,283 @@
+{
+ "measured": "23 December 2026",
+ "tools": {
+  "playset": {
+   "name": "Playset",
+   "what": "a 3D game engine for agents (Unity-like)",
+   "repo": "https://github.com/mikamika06/playset",
+   "public": false
+  },
+  "affiche": {
+   "name": "Affiche",
+   "what": "posters and print for agents (Canva-like)",
+   "repo": "https://github.com/mikamika06/affiche",
+   "public": true
+  },
+  "earful": {
+   "name": "earful",
+   "what": "a DAW for agents (Ableton-like)",
+   "repo": "https://github.com/mikamika06/earful",
+   "public": true
+  },
+  "voxyard": {
+   "name": "voxyard",
+   "what": "a voxel world for agents (Minecraft-like)",
+   "repo": "https://github.com/mikamika06/voxyard",
+   "public": true
+  },
+  "underpaint": {
+   "name": "Underpaint",
+   "what": "app screens for agents (Figma-like)",
+   "repo": "https://github.com/mikamika06/underpaint",
+   "public": false
+  },
+  "ledge": {
+   "name": "Ledge",
+   "what": "2D levels for agents (Godot-like)",
+   "repo": "https://github.com/mikamika06/ledge",
+   "public": false
+  }
+ },
+ "pairs": [
+  {
+   "id": "kart",
+   "tool": "playset",
+   "title": "A kart racer on a tropical island",
+   "sentence": "Use playset to make a kart racing game on a tropical island where I race five rivals over three laps, then export it as a web page.",
+   "one_line": "5.6 drew its own circuit around a volcano; 5.5 used the preset oval.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use playset to make a kart racing game on a tropical island where I race five rivals over three laps, then export it as a web page.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__playset --strict-mcp-config --mcp-config '{\"mcpServers\":{\"playset\":{\"command\":\"playset\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 287.5,
+     "api_s": 30.2,
+     "cost": 0.2483,
+     "calls": 14,
+     "out_tokens": 2684,
+     "turns": 15,
+     "made": "Palm Cove Grand Prix: the engine's ready-made island oval, palms and boost pads; the whole game is 8 lines. Novice bots win 3 of 6 races."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 1083.8,
+     "api_s": 62.5,
+     "cost": 0.5569,
+     "calls": 35,
+     "out_tokens": 7219,
+     "turns": 36,
+     "made": "Coconut Cup: its own 17-point circuit with a hairpin, S-bends and a volcano in the middle, huts and a windmill set on the terrain. Novice bots win 7 of 8."
+    }
+   }
+  },
+  {
+   "id": "skeleton",
+   "tool": "playset",
+   "title": "A twin-stick shooter in a castle courtyard",
+   "sentence": "Use playset to make a twin-stick shooter where a little robot defends a castle courtyard from waves of skeletons, then export it as a web page.",
+   "one_line": "5.6 added a banner to defend, three enemy types and a boss, and cost less.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use playset to make a twin-stick shooter where a little robot defends a castle courtyard from waves of skeletons, then export it as a web page.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__playset --strict-mcp-config --mcp-config '{\"mcpServers\":{\"playset\":{\"command\":\"playset\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 435.2,
+     "api_s": 183.6,
+     "cost": 1.2547,
+     "calls": 58,
+     "out_tokens": 19278,
+     "turns": 59,
+     "made": "A walled courtyard with one kind of skeleton over 5 waves. Bots won 8 of 8 at every skill level, and it suggested making the game harder. It spent 25 edits and 11 playtests getting waves to finish."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 349.8,
+     "api_s": 108.3,
+     "cost": 0.7217,
+     "calls": 43,
+     "out_tokens": 13400,
+     "turns": 44,
+     "made": "Crenellated walls and towers, a banner the skeletons try to cut down, three skeleton types and a Bone King boss, gems for triple shot. Novice bots win 3 of 8, good 8 of 8, expert 7 of 8."
+    }
+   }
+  },
+  {
+   "id": "bunny",
+   "tool": "playset",
+   "title": "A bop-the-bunnies game in a vegetable garden",
+   "sentence": "Use playset to make a click-to-play game where I bop the bunnies popping out of a vegetable garden before they eat all the carrots, then export it as a web page.",
+   "one_line": "5.6 added golden bunnies that replant carrots and a streak; it cost 1.3×.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use playset to make a click-to-play game where I bop the bunnies popping out of a vegetable garden before they eat all the carrots, then export it as a web page.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__playset --strict-mcp-config --mcp-config '{\"mcpServers\":{\"playset\":{\"command\":\"playset\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 72.9,
+     "api_s": 69.9,
+     "cost": 0.4462,
+     "calls": 26,
+     "out_tokens": 7920,
+     "turns": 27,
+     "made": "9 burrows and 12 carrots in a fenced garden with a scarecrow, a barn and a windmill. Bop 25 to win; after 15, two bunnies can pop up at once. Novice bots win 5 of 8. It fixed a crash when two bunnies went for the same carrot."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 205.8,
+     "api_s": 90.0,
+     "cost": 0.5779,
+     "calls": 42,
+     "out_tokens": 11175,
+     "turns": 43,
+     "made": "12 burrows across three vegetable beds. Carrots tremble just before they are eaten, every 12th bunny is golden and replants a carrot when bopped, and bops in a row build a streak. Bop 40 to win. Novice bots win 12 of 16."
+    }
+   }
+  },
+  {
+   "id": "jazz",
+   "tool": "affiche",
+   "title": "A poster for a jazz night",
+   "sentence": "Design a poster for a jazz night at a small bar on Friday 14 March, doors 21:00",
+   "one_line": "5.6 drew an olive-and-record image; 5.5 used the saxophone clip art.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Design a poster for a jazz night at a small bar on Friday 14 March, doors 21:00 Use the affiche tools and save the final design as PNG and PDF in this folder.\" --model claude-opus-5-6 --tools \"\" --allowedTools \"mcp__affiche__*\" --strict-mcp-config --mcp-config '{\"mcpServers\":{\"affiche\":{\"command\":\"affiche\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 24.7,
+     "api_s": 24.4,
+     "cost": 0.2611,
+     "calls": 6,
+     "out_tokens": 2746,
+     "turns": 7,
+     "made": "A black poster with Affiche's built-in saxophone illustration and “Jazz Night” in a high-contrast serif, the date and doors in a row at the bottom."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 74.5,
+     "api_s": 72.5,
+     "cost": 0.4714,
+     "calls": 9,
+     "out_tokens": 8207,
+     "turns": 10,
+     "made": "Its own image: a record whose label is a martini olive and whose tonearm is the cocktail pick, under a huge condensed “JAZZ” on mustard yellow."
+    }
+   }
+  },
+  {
+   "id": "town",
+   "tool": "voxyard",
+   "title": "A medieval town on a hill by a lake",
+   "sentence": "Build a medieval town on the hill by the lake: a castle with towers at the top, houses with colorful roofs on the slope below it, a market square with a well, a church with a bell tower, and a bridge over the water, then show me a picture.",
+   "one_line": "About the same cost; 5.6 joined the bridge to the town and walked it to check every door.",
+   "cmd": "voxyard new world.vxy --seed 3 && CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Build a medieval town on the hill by the lake: a castle with towers at the top, houses with colorful roofs on the slope below it, a market square with a well, a church with a bell tower, and a bridge over the water, then show me a picture.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__voxyard --strict-mcp-config --mcp-config '{\"mcpServers\":{\"voxyard\":{\"command\":\"voxyard\",\"args\":[\"mcp\",\"world.vxy\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 247.3,
+     "api_s": 235.8,
+     "cost": 1.1754,
+     "calls": 30,
+     "out_tokens": 26559,
+     "turns": 31,
+     "made": "A spread-out town: a hilltop castle with four blue-roofed towers and a red keep, 10 cottages on terraces, a market square with a roofed well and four stalls, a white church with a bell tower. Its bridge stands on its own; 5.5 said no road joins it to the town."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 277.2,
+     "api_s": 239.9,
+     "cost": 1.2906,
+     "calls": 40,
+     "out_tokens": 28038,
+     "turns": 41,
+     "made": "A tighter town: the castle with a taller keep and banners, 11 houses with chimneys, a market terrace, a church with a golden bell, a stone bridge to a cottage across the water and a sailboat. It walked a character to every door and fixed a floor that blocked the keep."
+    }
+   }
+  },
+  {
+   "id": "lofi",
+   "tool": "earful",
+   "title": "A one-minute lo-fi beat",
+   "sentence": "Make a 1-minute lo-fi hip-hop beat for late-night studying: dusty drums, a warm Rhodes, upright bass and a lazy melody.",
+   "one_line": "Both land in the range of lo-fi records on 6 of 6 measures; 5.6 cost more.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Make a 1-minute lo-fi hip-hop beat for late-night studying: dusty drums, a warm Rhodes, upright bass and a lazy melody. Save the WAV and the MIDI in the current folder.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__earful --strict-mcp-config --mcp-config '{\"mcpServers\":{\"earful\":{\"command\":\"earful\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 77.1,
+     "api_s": 49.8,
+     "cost": 0.2903,
+     "calls": 4,
+     "out_tokens": 5617,
+     "turns": 5,
+     "made": "“3AM Margins”: 80 BPM in D minor over Dm9, Gm9, B♭maj9 and Am7, boom-bap drums with ghost snares, a vibraphone melody from 0:18 and a break with the drums out. Its last check had no errors or warnings."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 92.5,
+     "api_s": 67.3,
+     "cost": 0.3966,
+     "calls": 4,
+     "out_tokens": 8537,
+     "turns": 5,
+     "made": "“Desk Lamp, 2 AM”: 76 BPM in D major over Gmaj9, F#7, Bm9, Em9 and A13, a break with keys and light percussion, a second melody, and an ending on a held Dmaj9. It left two checker flags on purpose: the A# of F#7 and some kick and bass overlap."
+    }
+   }
+  },
+  {
+   "id": "kestrel",
+   "tool": "underpaint",
+   "title": "The home screen of a banking app",
+   "sentence": "Design the home screen of Kestrel, a premium banking app: balance, cards, quick actions, recent transactions. iPhone, dark.",
+   "one_line": "5.6 took its accent colour and card art from the kestrel; it cost 2×.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p $'Design the home screen of Kestrel, a premium banking app: balance, cards, quick actions, recent transactions. iPhone, dark.\\n\\nUse only the Underpaint tools (mcp__underpaint__*) for this. Work in the current folder.' --model claude-opus-5-6 --tools \"\" --allowedTools \"mcp__underpaint__*\" --strict-mcp-config --mcp-config '{\"mcpServers\":{\"underpaint\":{\"command\":\"underpaint\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 51.6,
+     "api_s": 49.0,
+     "cost": 0.3042,
+     "calls": 6,
+     "out_tokens": 4957,
+     "turns": 7,
+     "made": "A near-black screen with one muted gold accent: a greeting with the customer’s name, the balance with a +2.4% tag, a bronze card, four round actions and three transactions. It switched two warnings off on purpose."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 91.8,
+     "api_s": 87.2,
+     "cost": 0.6058,
+     "calls": 13,
+     "out_tokens": 9942,
+     "turns": 14,
+     "made": "Colours taken from the bird: one rufous orange for Send and the active tab, a Metal card with a fan of kestrel feathers it drew, dimmed cents on the balance. It read Underpaint’s taste and reference guides first; the final check found no problems."
+    }
+   }
+  },
+  {
+   "id": "tower",
+   "tool": "ledge",
+   "title": "A platformer level up a ruined tower",
+   "sentence": "Use ledge to make a 2D platformer where a little explorer climbs a ruined tower, collecting coins, grabbing the key that opens a locked door and riding a moving platform over a spike pit to reach the flag at the top, and make sure a player can actually finish it.",
+   "one_line": "5.6 made five storeys with an enemy and proved all 9 coins, for less.",
+   "cmd": "CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 claude -p \"Use ledge to make a 2D platformer where a little explorer climbs a ruined tower, collecting coins, grabbing the key that opens a locked door and riding a moving platform over a spike pit to reach the flag at the top, and make sure a player can actually finish it.\" --model claude-opus-5-6 --tools \"\" --allowedTools mcp__ledge --strict-mcp-config --mcp-config '{\"mcpServers\":{\"ledge\":{\"command\":\"ledge\",\"args\":[\"mcp\"]}}}' --setting-sources \"\"",
+   "runs": {
+    "a": {
+     "model": "claude-opus-5-5",
+     "wall_s": 1197.4,
+     "api_s": 95.0,
+     "cost": 0.3934,
+     "calls": 8,
+     "out_tokens": 9209,
+     "turns": 9,
+     "made": "Three floors: spike gaps, the key on a ledge, the locked door, then a moving platform over a 16-tile spike pit. The solver finishes it in 19.6 s, but 5.5 could not prove that one run can collect all 7 coins."
+    },
+    "b": {
+     "model": "claude-opus-5-6",
+     "wall_s": 360.6,
+     "api_s": 52.2,
+     "cost": 0.2621,
+     "calls": 6,
+     "out_tokens": 5194,
+     "turns": 7,
+     "made": "Five storeys: spike corridors, a patrolling enemy in the key room, the locked door, then a moving platform over an 11-tile pit. The solver finishes it in 14.3 s with all 9 coins, and 5.6 replayed the winning inputs to confirm."
+    }
+   }
+  }
+ ]
+}

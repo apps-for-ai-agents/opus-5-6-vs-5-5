@@ -1,0 +1,24 @@
+affiche a3
+title "Jazz Night poster"
+theme palette=noir-gold type=luxe
+
+page
+  stack at=top-left w=100% gap=s
+    text kicker "Live music at the bar" color=accent
+    text display "Jazz Night" fit=fill wrap=none
+  frame at=center w=100% h=48% y=3%
+    shape circle at=center w=76% fill=accent/14%
+    svg art=saxophone at=center h=94%
+  stack at=bottom-left w=100% gap=m
+    text h2 "An evening of live jazz, low lights and good drinks" color=muted
+    divider
+    grid cols=3 gap=m
+      stack gap=xs
+        text label "Date" color=muted
+        text h3 "Friday 14 March"
+      stack gap=xs
+        text label "Doors" color=muted
+        text h3 "21:00"
+      stack gap=xs
+        text label "Music" color=muted
+        text h3 "Live jazz"

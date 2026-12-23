@@ -1,0 +1,116 @@
+title "Desk Lamp, 2 AM"
+tempo 76
+time 4/4
+key D major
+target -14 LUFS
+length 19 bars
+swing 59%
+
+bus space: reverb type=room size=0.5 decay=1.5 highcut=6k
+
+track drums: drums kit=lofi hat.level=-5 hat.pan=0.2 rim.level=-3 rim.pan=-0.25 shaker.level=-9 shaker.pan=-0.35 gain=0.5 humanize=0.25 send.space=0.06
+  fx drive amount=0.3 mix=0.5
+  fx compressor threshold=-14 ratio=3 attack=0.012 release=0.12
+track bass: sampler sound=upright release=0.2 gain=5 humanize=0.2
+  fx sidechain from=kick amount=0.45 release=0.12
+track rhodes: sampler sound=epiano release=0.7 cutoff=4500 lfo.target=pan lfo.rate=1/2 lfo.depth=0.22 lfo2.target=pitch lfo2.rate=0.4 lfo2.depth=0.014 gain=-1.5 width=1.25 humanize=0.3 send.space=0.28
+  fx eq lowcut=130 low=1 low.freq=250
+  fx drive amount=0.15 mix=0.4
+track vibes: sampler sound=vibes cutoff=5000 vibrato=7 vibrato.rate=4.2 lfo.target=pitch lfo.rate=0.4 lfo.depth=0.012 gain=5.5 pan=0.15 humanize=0.35 send.space=0.35
+  fx eq lowcut=250
+  fx delay time=3/16 feedback=0.3 mix=0.18 pingpong=1
+track dust: subtractive wave=sine noise=1 filter=highpass cutoff=1400 resonance=0 attack=0.4 sustain=1 release=1 lfo.target=gain lfo.rate=1/16 lfo.shape=random lfo.depth=0.6 gain=-9.5 width=1.2
+  fx eq highcut=5k
+
+master tilt=-1 glue=0.6
+
+pattern beat
+  kick  X... ...6 ..x. ....
+  snare .... x... ...2 x...
+  hat   7.4. 6.4. 7.4. 6.43
+pattern beat_b
+  kick  X... ...6 ..x. .5..
+  snare .... x..2 .... x..3
+  hat   7.4. 6.42 7.4. 6.4.
+  rim   ..3. .... ...3 ....
+  shaker .... ..3. .... ..43
+pattern fill
+  kick  X... ...6 ..x. ....
+  snare .... x... ..3. x.46
+  hat   7.4. 6.4. 7... ....
+  rim   .... .... ...4 .3..
+pattern ghost
+  hat   4.2. 4.2. 4.2. 4.2.
+  rim   .... 4... .... 4..2
+
+# IVmaj9 - III7(b13) - vi9 - ii9 V13: the A# in F#7 is a deliberate borrowed note
+pattern chords
+  F#3+A3+B3+D4/4.@0.75 F#3+A3+B3+D4/8@0.5 r/4 F#3+A3+B3+D4/4@0.55
+  E3+F#3+A#3+D4/2@0.72 r/8 E3+F#3+A#3+D4/8@0.5 r/4
+  D3+F#3+A3+C#4/4.@0.75 D3+F#3+A3+C#4/8@0.5 r/8 D3+F#3+A3+C#4/4.@0.58
+  D3+F#3+G3+B3/4.@0.72 D3+F#3+G3+B3/8@0.48 C#3+F#3+G3+B3/2@0.66
+
+pattern intro_chords
+  F#3+A3+B3+D4/2@0.7 r/8 F#3+A3+B3+D4/4.@0.5
+  D3+F#3+G3+B3/2@0.66 C#3+F#3+G3+B3/2@0.6
+
+pattern bassline
+  G2/4.@0.85 r/16 G2/16@0.5 D2/4@0.7 r/8 G2/8@0.6
+  F#2/4.@0.85 r/8 C#2/4@0.7 A#1/8@0.65 r/8
+  B1/4.@0.85 r/16 B1/16@0.5 F#2/4@0.7 r/8 D2/8@0.65
+  E2/4.@0.85 r/8 A1/4@0.8 B1/8@0.6 C#2/8@0.65
+
+pattern tune
+  r/4 F#5/8.@0.75 E5/16@0.55 D5/4@0.68 B4/4@0.6
+  r/8 D5/8@0.6 E5/8.@0.72 D5/16@0.52 A#4/2@0.65
+  r/4 B4/8.@0.62 C#5/16@0.52 D5/4@0.68 F#5/4@0.75
+  E5/4.@0.7 D5/8@0.55 B4/4@0.6 r/4
+pattern tune_b
+  r/4 A5/8.@0.78 F#5/16@0.55 E5/4@0.68 D5/4@0.6
+  r/8 E5/8@0.6 F#5/8.@0.74 E5/16@0.52 D5/2@0.65
+  r/4 C#5/8.@0.62 D5/16@0.52 F#5/4.@0.75 E5/8@0.58
+  B4/4.@0.65 D5/8@0.55 F#5/8@0.7 E5/8@0.6 r/4
+
+section intro 2 bars
+  dust: D2/1
+  rhodes: intro_chords
+  drums: _ ghost
+  automate rhodes.cutoff 900 -> 4500
+
+section groove 4 bars
+  dust: D2/1
+  drums: beat beat_b beat fill
+  bass: bassline
+  rhodes: chords
+
+section melody 4 bars
+  dust: D2/1
+  drums: beat beat_b beat fill
+  bass: bassline
+  rhodes: chords
+  vibes: tune
+
+section break 2 bars
+  dust: D2/1
+  drums: ghost
+  rhodes: intro_chords
+  vibes: r/2 A4/4@0.5 B4/4@0.55 | D5/2@0.6 r/2
+  automate rhodes.cutoff 1500 -> 4500
+
+section melody2 4 bars
+  dust: D2/1
+  drums: beat_b beat beat_b fill
+  bass: bassline
+  rhodes: chords
+  vibes: tune_b
+
+section outro 3 bars
+  dust: D2/1
+  drums: beat ghost _
+  bass: G2/2@0.75 r/4 D2/4@0.6 | E2/2@0.7 A1/2@0.7 | D2/1@0.7
+  rhodes: F#3+A3+B3+D4/2@0.68 r/8 F#3+A3+B3+D4/4.@0.48 | D3+F#3+G3+B3/2@0.62 C#3+F#3+G3+B3/2@0.55 | F#3+A3+C#4+E4/1@0.6
+  vibes: r/4 F#5/8.@0.65 E5/16@0.5 D5/2@0.6 | r/2 B4/4@0.5 C#5/4@0.5 | A4/1@0.5
+  automate rhodes.cutoff 4500 -> 1800
+  automate master.gain 0 -> -24 bars 3-3
+
+arrange intro groove melody break melody2 outro
