@@ -143,8 +143,47 @@ def jsonld():
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(",", ":"))
 
 
+FAVICON = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#040907'/>"
+           "<path d='M16 5v22' stroke='#86d9b0' stroke-width='2.4'/><circle cx='16' cy='16' r='5' fill='none' stroke='#e8ede8' stroke-width='2'/></svg>\n")
+INDEXNOW_KEY = "f9cdde74790528e2bd5bb389225d287d"
+
+
+def mincss():
+    c = (ROOT / "tools" / "site.css").read_text()
+    c = re.sub(r"/\*.*?\*/", "", c, flags=re.S)
+    c = re.sub(r"\s+", " ", c)
+    c = re.sub(r"\s*([{}:;,>])\s*", r"\1", c)
+    return c.replace(";}", "}").strip()
+
+
+def notfound():
+    home = "/opus-5-6-vs-5-5/"
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found: Opus 5.6 vs 5.5</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040907">
+<link rel="icon" href="{home}favicon.svg" type="image/svg+xml">
+<style>{mincss()}.nf{{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:18px}}.nf p{{color:var(--mut);max-width:46ch}}.nf .links{{display:flex;gap:22px;flex-wrap:wrap}}</style>
+</head>
+<body>
+<div class="beam" aria-hidden="true"></div>
+<main class="wrap nf">
+<p class="kicker">404 \u00b7 opus 5.6 vs 5.5</p>
+<h1>This page does not exist</h1>
+<p>The comparison of Opus 5.6 and Opus 5.5 on the same sentences, with games you can play and every number measured, is on the home page.</p>
+<div class="links"><a class="btn" href="{home}">Open the comparison</a><a href="{home}#faq">FAQ</a><a href="https://github.com/mikamika06/opus-5-6-vs-5-5">The repository</a></div>
+</main>
+</body>
+</html>
+'''
+
+
 def page():
-    css = (ROOT / "tools" / "site.css").read_text().strip()
+    css = mincss()
     pairs = "".join(pair_html(i + 1, p) for i, p in enumerate(DATA["pairs"]))
     ca, cb, ma, mb, cheaper = totals()
     n = len(DATA["pairs"])
@@ -160,6 +199,7 @@ def page():
 <link rel="canonical" href="{URL}">
 <meta name="theme-color" content="#040907">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Opus 5.6 vs 5.5">
 <meta property="og:title" content="{E(DATA["og_title"])}">
 <meta property="og:description" content="{E(DATA["description"])}">
 <meta property="og:url" content="{URL}">
@@ -171,7 +211,8 @@ def page():
 <meta name="twitter:title" content="{E(DATA["og_title"])}">
 <meta name="twitter:description" content="{E(DATA["description"])}">
 <meta name="twitter:image" content="{URL}og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040907'/%3E%3Cpath d='M16 5v22' stroke='%2386d9b0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23e8ede8' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="twitter:image:alt" content="{E(DATA["og_alt"])}">
+<link rel="icon" href="/opus-5-6-vs-5-5/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="{E(hero["img"])}" fetchpriority="high">
 <style>{css}</style>
 <script>document.documentElement.classList.add("js")</script>
@@ -253,7 +294,9 @@ def main():
     (SITE / "llms.txt").write_text(llms())
     (SITE / "pairs.json").write_text(json.dumps({"measured": DATA["measured"], "tools": DATA["tools"], "pairs": [
         {k: v for k, v in p.items() if k in ("id", "tool", "title", "sentence", "runs", "one_line", "cmd")} for p in DATA["pairs"]]}, indent=1, ensure_ascii=False))
-    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n")
+    (SITE / "404.html").write_text(notfound())
+    (SITE / "favicon.svg").write_text(FAVICON)
+    (SITE / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>{URL}</loc><lastmod>{DATA["updated"]}</lastmod></url>\n</urlset>\n')
     (SITE / ".nojekyll").write_text("")
     (ROOT / "README.md").write_text(readme())
