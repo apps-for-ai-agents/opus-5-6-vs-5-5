@@ -168,6 +168,7 @@ def notfound():
 <meta name="theme-color" content="#040907">
 <link rel="icon" href="{home}favicon.svg" type="image/svg+xml">
 <style>{mincss()}.nf{{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:18px}}.nf p{{color:var(--mut);max-width:46ch}}.nf .links{{display:flex;gap:22px;flex-wrap:wrap}}</style>
+<script data-goatcounter="https://mikamika06.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="beam" aria-hidden="true"></div>
@@ -217,6 +218,7 @@ def page():
 <style>{css}</style>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{jsonld()}</script>
+<script data-goatcounter="https://mikamika06.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="beam" aria-hidden="true"></div>
