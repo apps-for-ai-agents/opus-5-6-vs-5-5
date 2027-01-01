@@ -1,5 +1,5 @@
 {
- "url": "https://mikamika06.github.io/opus-5-6-vs-5-5/",
+ "url": "https://apps-for-ai-agents.github.io/opus-5-6-vs-5-5/",
  "title": "Opus 5.6 vs 5.5: cost, speed and results with real tools",
  "og_title": "Opus 5.6 vs Opus 5.5: the same sentence, the same tool",
  "og_alt": "Opus 5.5 and Opus 5.6 results side by side",
@@ -36,7 +36,7 @@
   "caption": "Opus 5.6’s town in voxyard, one sentence"
  },
  "method_html": "<ul><li><b>Same sentence, same tool.</b> Each pair is one sentence given to <code>claude -p</code> (Claude Code 2.1.357) twice, once with <code>--model claude-opus-5-5</code> and once with <code>--model claude-opus-5-6</code>, at the default effort. Both sides of a pair used the same build of the tool.</li><li><b>Clean harness.</b> Every session started in a new empty folder with only the tool’s MCP server (<code>--strict-mcp-config</code>), no built-in tools (<code>--tools \"\"</code>), and no settings, memory, skills or CLAUDE.md (<code>--setting-sources \"\"</code>, <code>CLAUDE_CODE_DISABLE_CLAUDE_MDS=1</code>).</li><li><b>Numbers.</b> All of them come from the <code>result</code> line of each session’s stream-json transcript: total time (<code>duration_ms</code>), model time (<code>duration_api_ms</code>), cost (<code>total_cost_usd</code>, as Claude Code reports it) and tool calls (the <code>tool_use</code> blocks). Bot win rates, solver times and mix measures are the tools’ own reports.</li><li><b>Model time is the fair speed number.</b> Total time includes the tools’ playtests, renders and searches, and the sessions ran on a busy laptop at low CPU priority, which slowed the tools far more than the model.</li><li><b>One run per side.</b> No run was retried for this page. For the kart, shooter, bunny and poster pairs the 5.5 side is a run that already existed and the 5.6 side is its first attempt; the 5.5 shooter is the one Playset’s gallery shows, picked from several earlier runs, which favours 5.5. The other four pairs ran both models back to back on 23 December. One run is a sample, not an average.</li><li><b>Pictures.</b> Game pictures are Playset screenshots of each exported game from the same camera; the town pictures are voxyard renders of each final world; poster, screen and level pictures are the tools’ own renders. What each model made is described from its final message and checked against the output.</li></ul>",
- "footer_html": "Independent measurements; not affiliated with Anthropic. Tools: <a href=\"https://github.com/mikamika06/voxyard\">voxyard</a>, <a href=\"https://github.com/mikamika06/earful\">earful</a>, <a href=\"https://github.com/mikamika06/affiche\">Affiche</a>, Playset, Underpaint and Ledge.",
+ "footer_html": "Independent measurements; not affiliated with Anthropic. Tools: <a href=\"https://github.com/apps-for-ai-agents/voxyard\">voxyard</a>, <a href=\"https://github.com/apps-for-ai-agents/earful\">earful</a>, <a href=\"https://github.com/apps-for-ai-agents/affiche\">Affiche</a>, Playset, Underpaint and Ledge.",
  "readme_title": "Opus 5.6 vs Opus 5.5: the same sentence, the same tool",
  "readme": {
   "headline": "Given the same sentence and the same tool eight times, Opus 5.6 added design of its own in seven pairs and cost 1.12× as much as Opus 5.5 overall, from 0.58× to 2.2× per task.",
@@ -44,7 +44,7 @@
   "img_alt": "The same kart racing sentence given to Opus 5.5 and Opus 5.6 with Playset: 5.5 used the engine's preset oval, 5.6 drew its own circuit around a volcano",
   "under_table": "Times are model time, the time spent waiting on the model. Costs are what Claude Code reports for each session. One run per model per sentence, on 23 December 2026; the page gives total time too, with what each model made.",
   "method": "Each sentence went to `claude -p` (Claude Code 2.1.357) once with `--model claude-opus-5-5` and once with `--model claude-opus-5-6`, at the default effort, in a new empty folder with only the tool's MCP server: no built-in tools, settings, memory, skills or CLAUDE.md. Both sides of a pair used the same build of the tool. Every number comes from the `result` line of the session's stream-json transcript. No run was retried for this page. For the kart, shooter, bunny and poster pairs the 5.5 side is a run that already existed and the 5.6 side is its first attempt; the 5.5 shooter is the one Playset's gallery shows, picked from several earlier runs, which favours 5.5.",
-  "rerun": "Every pair on the page has its command. In an empty folder, with the tool on your PATH, run it as is for Opus 5.6 and with `claude-opus-5-5` for Opus 5.5. The tools: [voxyard](https://github.com/mikamika06/voxyard) (Minecraft-like voxel world), [earful](https://github.com/mikamika06/earful) (Ableton-like DAW), [Affiche](https://github.com/mikamika06/affiche) (Canva-like posters); Playset (Unity-like 3D games), Underpaint (Figma-like app screens) and Ledge (Godot-like 2D levels) are not released yet.",
+  "rerun": "Every pair on the page has its command. In an empty folder, with the tool on your PATH, run it as is for Opus 5.6 and with `claude-opus-5-5` for Opus 5.5. The tools: [voxyard](https://github.com/apps-for-ai-agents/voxyard) (Minecraft-like voxel world), [earful](https://github.com/apps-for-ai-agents/earful) (Ableton-like DAW), [Affiche](https://github.com/apps-for-ai-agents/affiche) (Canva-like posters); Playset (Unity-like 3D games), Underpaint (Figma-like app screens) and Ledge (Godot-like 2D levels) are not released yet.",
   "files": "- `data/pairs.json`: every number on the page and where it came from.\n- `pairs/<pair>/opus-5-5/` and `pairs/<pair>/opus-5-6/`: each session's transcript as Markdown and what it made (game source, level, track, screen, poster file).\n- `site/`: the page, served by GitHub Pages; `tools/build.py` writes it and this README from `data/pairs.json`.",
   "footer": "Independent measurements; not affiliated with Anthropic."
  },
@@ -52,37 +52,37 @@
   "playset": {
    "name": "Playset",
    "what": "a 3D game engine for agents (Unity-like)",
-   "repo": "https://github.com/mikamika06/playset",
+   "repo": "https://github.com/apps-for-ai-agents/playset",
    "public": false
   },
   "affiche": {
    "name": "Affiche",
    "what": "posters and print for agents (Canva-like)",
-   "repo": "https://github.com/mikamika06/affiche",
+   "repo": "https://github.com/apps-for-ai-agents/affiche",
    "public": true
   },
   "earful": {
    "name": "earful",
    "what": "a DAW for agents (Ableton-like)",
-   "repo": "https://github.com/mikamika06/earful",
+   "repo": "https://github.com/apps-for-ai-agents/earful",
    "public": true
   },
   "voxyard": {
    "name": "voxyard",
    "what": "a voxel world for agents (Minecraft-like)",
-   "repo": "https://github.com/mikamika06/voxyard",
+   "repo": "https://github.com/apps-for-ai-agents/voxyard",
    "public": true
   },
   "underpaint": {
    "name": "Underpaint",
    "what": "app screens for agents (Figma-like)",
-   "repo": "https://github.com/mikamika06/underpaint",
+   "repo": "https://github.com/apps-for-ai-agents/underpaint",
    "public": false
   },
   "ledge": {
    "name": "Ledge",
    "what": "2D levels for agents (Godot-like)",
-   "repo": "https://github.com/mikamika06/ledge",
+   "repo": "https://github.com/apps-for-ai-agents/ledge",
    "public": false
   }
  },

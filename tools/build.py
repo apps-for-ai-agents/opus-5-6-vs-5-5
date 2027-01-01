@@ -176,7 +176,7 @@ def notfound():
 <p class="kicker">404 \u00b7 opus 5.6 vs 5.5</p>
 <h1>This page does not exist</h1>
 <p>The comparison of Opus 5.6 and Opus 5.5 on the same sentences, with games you can play and every number measured, is on the home page.</p>
-<div class="links"><a class="btn" href="{home}">Open the comparison</a><a href="{home}#faq">FAQ</a><a href="https://github.com/mikamika06/opus-5-6-vs-5-5">The repository</a></div>
+<div class="links"><a class="btn" href="{home}">Open the comparison</a><a href="{home}#faq">FAQ</a><a href="https://github.com/apps-for-ai-agents/opus-5-6-vs-5-5">The repository</a></div>
 </main>
 </body>
 </html>

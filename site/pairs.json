@@ -4,37 +4,37 @@
   "playset": {
    "name": "Playset",
    "what": "a 3D game engine for agents (Unity-like)",
-   "repo": "https://github.com/mikamika06/playset",
+   "repo": "https://github.com/apps-for-ai-agents/playset",
    "public": false
   },
   "affiche": {
    "name": "Affiche",
    "what": "posters and print for agents (Canva-like)",
-   "repo": "https://github.com/mikamika06/affiche",
+   "repo": "https://github.com/apps-for-ai-agents/affiche",
    "public": true
   },
   "earful": {
    "name": "earful",
    "what": "a DAW for agents (Ableton-like)",
-   "repo": "https://github.com/mikamika06/earful",
+   "repo": "https://github.com/apps-for-ai-agents/earful",
    "public": true
   },
   "voxyard": {
    "name": "voxyard",
    "what": "a voxel world for agents (Minecraft-like)",
-   "repo": "https://github.com/mikamika06/voxyard",
+   "repo": "https://github.com/apps-for-ai-agents/voxyard",
    "public": true
   },
   "underpaint": {
    "name": "Underpaint",
    "what": "app screens for agents (Figma-like)",
-   "repo": "https://github.com/mikamika06/underpaint",
+   "repo": "https://github.com/apps-for-ai-agents/underpaint",
    "public": false
   },
   "ledge": {
    "name": "Ledge",
    "what": "2D levels for agents (Godot-like)",
-   "repo": "https://github.com/mikamika06/ledge",
+   "repo": "https://github.com/apps-for-ai-agents/ledge",
    "public": false
   }
  },
